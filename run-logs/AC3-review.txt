@@ -1,4 +1,4 @@
-# AC3 复核记录（由真实命令输出汇总；生成时间 2026-12-28T13:52:11.941Z）
+# AC3 复核记录（由真实命令输出汇总；生成时间 2026-12-28T14:48:53.247Z）
 
 ## 1. 独立编写声明
 验证器（blackbox/lib、blackbox/tests、blackbox/RUBRIC.md）由独立子代理 verifier-author 仅依据 dossier/ 五份文档编写，未读取 app-ref/、app-alt/ 源码，未访问平台接口。完整声明与对 CONTRACT 的 12 条解释见 blackbox/REVIEW.md（随仓库提供）。
@@ -6,9 +6,9 @@
 ## 2. 本次实测（来自 run-logs/AC4-opposition.json 与 opposition-*.log）
 | 目标 | 套件 | exit | tests | pass | fail | P95 读(ms) | P95 写(ms) | 日志 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ref | api | 0 | 20 | 20 | 0 | 32.1 | 222.5 | run-logs/opposition-ref-api.log |
+| ref | api | 0 | 20 | 20 | 0 | 11.3 | 29.8 | run-logs/opposition-ref-api.log |
 | ref | ui | 0 | 8 | 8 | 0 | 不适用 | 不适用 | run-logs/opposition-ref-ui.log |
-| alt | api | 0 | 20 | 20 | 0 | 16.4 | 63.2 | run-logs/opposition-alt-api.log |
+| alt | api | 0 | 20 | 20 | 0 | 17.6 | 152 | run-logs/opposition-alt-api.log |
 | alt | ui | 0 | 8 | 8 | 0 | 不适用 | 不适用 | run-logs/opposition-alt-ui.log |
 
 结论：两套正确实现（ref 事务+outbox；alt 唯一索引+条件更新+游标投影读模型+SSE）均通过全部 28 条黑盒用例；性能阈值 P95 ≤1000ms（实测见上表）。

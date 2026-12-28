@@ -1,5 +1,5 @@
 === parts exit=0 ===
-OK   exists README.md :: 8900B
+OK   exists README.md :: 9147B
 OK   exists dossier/TASK.md :: 4860B
 OK   exists dossier/CONTRACT.md :: 19032B
 OK   exists dossier/TRAJECTORIES.md :: 5437B
@@ -42,8 +42,10 @@ OK   exists rights/LICENSES.md :: 2893B
 OK   exists rights/ORIGINALITY.md :: 1317B
 OK   exists rights/SBOM.json :: 73091B
 OK   exists docker-compose.yml :: 416B
+OK   exists tools/db.mjs :: 679B
+OK   exists tools/dev.mjs :: 2728B
 OK   exists tools/smoke-legacy.mjs :: 5282B
-OK   exists tools/verify-parts.mjs :: 6490B
+OK   exists tools/verify-parts.mjs :: 6898B
 OK   exists tools/verify-rights.mjs :: 4504B
 OK   exists tools/verify-cold.mjs :: 6465B
 OK   exists tools/verify-opposition.mjs :: 5211B
@@ -55,7 +57,18 @@ OK   exists run-logs/acceptance-ref-api.log :: 5171B
 OK   exists run-logs/acceptance-ref-ui.log :: 2518B
 OK   exists run-logs/acceptance-alt-api.log :: 5163B
 OK   exists run-logs/acceptance-alt-ui.log :: 2517B
-OK   exists run-logs/AC4-opposition.json :: 17730B
+OK   exists run-logs/AC4-opposition.json :: 17633B
+OK   package script target exists: db:up :: tools/db.mjs
+OK   package script target exists: db:down :: tools/db.mjs
+OK   package script target exists: dev:base :: tools/dev.mjs
+OK   package script target exists: dev:ref :: tools/dev.mjs
+OK   package script target exists: smoke:legacy :: tools/smoke-legacy.mjs
+OK   package script target exists: verify:parts :: tools/verify-parts.mjs
+OK   package script target exists: verify:rights :: tools/verify-rights.mjs
+OK   package script target exists: verify:cold :: tools/verify-cold.mjs
+OK   package script target exists: verify:opposition :: tools/verify-opposition.mjs
+OK   package script target exists: verify:acceptance :: tools/verify.mjs
+OK   package script target exists: verify:all :: tools/verify-all.mjs
 OK   contract mentions Last-Event-ID
 OK   contract mentions expectedRevision
 OK   contract mentions ROUTE_LOCKED
@@ -125,7 +138,7 @@ OK   SBOM direct dependency @types/express
 OK   SBOM direct dependency @types/node
 OK   SBOM every component has purl + version
 OK   no credential-like assignment/key/auth-header pattern in repo text files :: 
-SCANNED_FILES 108
+SCANNED_FILES 110
 SUMMARY failures=0 sbom_components=253 provenance_rows=15
 RIGHTS_OK
 RIGHTS_OK
@@ -199,9 +212,9 @@ MUTANT m07 rejected=true exit=1 fail=10 missingMustFail=[]
 MUTANT m08 rejected=true exit=1 fail=11 missingMustFail=[] 
 MUTANT m09 rejected=true exit=1 fail=3 missingMustFail=[] 
 MUTANT m10 rejected=true exit=1 fail=8 missingMustFail=[] 
-CORRECT ref/api ok=true exit=0 tests=20 pass=20 fail=0 p95_get_ms=32.1 p95_write_ms=222.5
+CORRECT ref/api ok=true exit=0 tests=20 pass=20 fail=0 p95_get_ms=11.3 p95_write_ms=29.8
 CORRECT ref/ui ok=true exit=0 tests=8 pass=8 fail=0
-CORRECT alt/api ok=true exit=0 tests=20 pass=20 fail=0 p95_get_ms=16.4 p95_write_ms=63.2
+CORRECT alt/api ok=true exit=0 tests=20 pass=20 fail=0 p95_get_ms=17.6 p95_write_ms=152
 CORRECT alt/ui ok=true exit=0 tests=8 pass=8 fail=0
 REJECT_10; ACCEPT_2
 

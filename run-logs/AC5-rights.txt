@@ -36,6 +36,6 @@ OK   SBOM direct dependency @types/express
 OK   SBOM direct dependency @types/node
 OK   SBOM every component has purl + version
 OK   no credential-like assignment/key/auth-header pattern in repo text files :: 
-SCANNED_FILES 108
+SCANNED_FILES 110
 SUMMARY failures=0 sbom_components=253 provenance_rows=15
 RIGHTS_OK

@@ -2,78 +2,78 @@ TAP version 13
 # Subtest: 01 health 健康检查与初始工作版
 ok 1 - 01 health 健康检查与初始工作版
   ---
-  duration_ms: 641.3016
+  duration_ms: 445.2245
   type: 'test'
   ...
 # Subtest: 02 登录失败：401 INVALID_CREDENTIALS 且不改变状态
 ok 2 - 02 登录失败：401 INVALID_CREDENTIALS 且不改变状态
   ---
-  duration_ms: 234.5864
+  duration_ms: 149.6452
   type: 'test'
   ...
 # Subtest: 03 未认证 401 与未知赛事 404
 ok 3 - 03 未认证 401 与未知赛事 404
   ---
-  duration_ms: 73.8545
+  duration_ms: 34.1308
   type: 'test'
   ...
 # Subtest: 04 judge 读取隔离：只含分配线路，ranking=[]，audits=[]
 ok 4 - 04 judge 读取隔离：只含分配线路，ranking=[]，audits=[]
   ---
-  duration_ms: 58.3181
+  duration_ms: 28.4508
   type: 'test'
   ...
 # Subtest: 05 开赛：开赛前写尝试 EVENT_NOT_OPEN；仅 chief；状态机与版本
 ok 5 - 05 开赛：开赛前写尝试 EVENT_NOT_OPEN；仅 chief；状态机与版本
   ---
-  duration_ms: 135.3203
+  duration_ms: 61.9927
   type: 'test'
   ...
 # Subtest: 06 新增尝试字段校验：非法枚举/缺字段 → 400 VALIDATION_ERROR 且无副作用
 ok 6 - 06 新增尝试字段校验：非法枚举/缺字段 → 400 VALIDATION_ERROR 且无副作用
   ---
-  duration_ms: 38.6034
+  duration_ms: 20.5465
   type: 'test'
   ...
 # Subtest: 07 judge 记非分配线路 → 403 FORBIDDEN（有期望 revision 也不放行）
 ok 7 - 07 judge 记非分配线路 → 403 FORBIDDEN（有期望 revision 也不放行）
   ---
-  duration_ms: 30.9869
+  duration_ms: 14.0889
   type: 'test'
   ...
 # Subtest: 08 计分与排名：三种 kind、top 计入 zones、attempts 口径、排序四层规则、12 行 rank 连续
 ok 8 - 08 计分与排名：三种 kind、top 计入 zones、attempts 口径、排序四层规则、12 行 rank 连续
   ---
-  duration_ms: 1160.9803
+  duration_ms: 443.8067
   type: 'test'
   ...
 # Subtest: 09 完攀锁定：top 后任何 kind → 409 ROUTE_LOCKED；作废解锁后 seq 续增；RESTORE_CONFLICT 保持状态
 ok 9 - 09 完攀锁定：top 后任何 kind → 409 ROUTE_LOCKED；作废解锁后 seq 续增；RESTORE_CONFLICT 保持状态
   ---
-  duration_ms: 689.3909
+  duration_ms: 257.8594
   type: 'test'
   ...
 # Subtest: 10 幂等：同 key 重试 200 deduplicated=true 且版本不变；并发 5 次只产生 1 条
 ok 10 - 10 幂等：同 key 重试 200 deduplicated=true 且版本不变；并发 5 次只产生 1 条
   ---
-  duration_ms: 337.3956
+  duration_ms: 108.0004
   type: 'test'
   ...
 # Subtest: 11 并发与版本：同 revision 两键并发只一成功；409 刷新后同 key 重试成功；过期写无副作用
 ok 11 - 11 并发与版本：同 revision 两键并发只一成功；409 刷新后同 key 重试成功；过期写无副作用
   ---
-  duration_ms: 205.6644
+  duration_ms: 75.4878
   type: 'test'
   ...
 # Subtest: 12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after
 not ok 12 - 12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after
   ---
-  duration_ms: 87.9734
+  duration_ms: 40.0816
   type: 'test'
-  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:34894'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\clean3\\blackbox\\tests\\api.test.ts:1:34894'
   failureType: 'testCodeFailure'
   error: |-
-    judge 作废：期望 HTTP 403，实际 200，body={"attempt":{"id":"c62fe6fc-dee5-4d68-b923-340049ec6a2f","eventId":"lidian-2026-12","athleteId":"A06","routeId":"R2","kind":"zone","seq":1,"status":"voided","idempotencyKey":"score:b0a33998-f758-4278-8e81-7c945cdf8298","recordedBy":"judge-r2","recordedAt":"2026-12-28T13:44:28.442Z","voidedBy":"judge-r1","voidedAt":"2026-12-28T13:44:30.208Z","voidReason":"judge 越权作废"},"audit":{"id":"698c9b4e-a0de-430f-a4a2-5948b95611d4","eventId":"lidian-2026-12","attemptId":"c62fe6fc-dee5-4d68-b923-340049ec6a2f","action":"void","actor":"judge-r1","at":"2026-12-28T13:44:30.208Z","reason":"judge 越权作废","before":{"status":"valid","athlete":{"rank":2,"athleteId":"A06","tops":1,"zones":2,"attempts":2}},"after":{"status":"voided","athlete":{"rank":2,"athleteId":"A06","tops":1,"zones":1,"attempts":1}}},"revision":3
+    judge 作废：期望 HTTP 403，实际 200，body={"attempt":{"id":"f0c76363-4c46-43f5-82a0-ae74c3e949d6","eventId":"lidian-2026-12","athleteId":"A06","routeId":"R2","kind":"zone","seq":1,"status":"voided","idempotencyKey":"score:a0cbefd4-3477-43bf-8e85-6d548a88a355","recordedBy":"judge-r2","recordedAt":"2026-12-28T14:46:22.177Z","voidedBy":"judge-r1","voidedAt":"2026-12-28T14:46:22.836Z","voidReason":"judge 越权作废"},"audit":{"id":"a74b8b88-49c4-4852-af0c-95d013dbbc94","eventId":"lidian-2026-12","attemptId":"f0c76363-4c46-43f5-82a0-ae74c3e949d6","action":"void","actor":"judge-r1","at":"2026-12-28T14:46:22.836Z","reason":"judge 越权作废","before":{"status":"valid","athlete":{"rank":2,"athleteId":"A06","tops":1,"zones":2,"attempts":2}},"after":{"status":"voided","athlete":{"rank":2,"athleteId":"A06","tops":1,"zones":1,"attempts":1}}},"revision":3
     
     200 !== 403
     
@@ -83,9 +83,9 @@ not ok 12 - 12 仲裁作废与恢复：仅 chief、reason 校验、记录保留�
   actual: 200
   operator: 'strictEqual'
   stack: |-
-    expectStatus (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:34:10)
-    expectError (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:42:3)
-    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:707:3)
+    expectStatus (E:\AI接单\Clawhunt-5\delivery\work\22525\clean3\blackbox\tests\api.test.ts:34:10)
+    expectError (E:\AI接单\Clawhunt-5\delivery\work\22525\clean3\blackbox\tests\api.test.ts:42:3)
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\clean3\blackbox\tests\api.test.ts:707:3)
     process.processTicksAndRejections (node:internal/process/task_queues:103:5)
     async Test.run (node:internal/test_runner/test:1054:7)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
@@ -93,15 +93,15 @@ not ok 12 - 12 仲裁作废与恢复：仅 chief、reason 校验、记录保留�
 # Subtest: 12b judge 工作版视图在所有数据存在时仍隔离（只含分配线路，无 ranking/audits）
 ok 13 - 12b judge 工作版视图在所有数据存在时仍隔离（只含分配线路，无 ranking/audits）
   ---
-  duration_ms: 30.6238
+  duration_ms: 14.7751
   type: 'test'
   ...
 # Subtest: 13 公示隔离：未公示不泄露；publish 快照；void 只动工作版；旧 revision 409；重新公示
 not ok 14 - 13 公示隔离：未公示不泄露；publish 快照；void 只动工作版；旧 revision 409；重新公示
   ---
-  duration_ms: 14.7968
+  duration_ms: 6.656
   type: 'test'
-  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:45328'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\clean3\\blackbox\\tests\\api.test.ts:1:45328'
   failureType: 'testCodeFailure'
   error: |-
     进入公示测试前 revision 应为 38
@@ -114,7 +114,7 @@ not ok 14 - 13 公示隔离：未公示不泄露；publish 快照；void 只动�
   actual: 34
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:844:10)
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\clean3\blackbox\tests\api.test.ts:844:10)
     process.processTicksAndRejections (node:internal/process/task_queues:103:5)
     async Test.run (node:internal/test_runner/test:1054:7)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
@@ -122,9 +122,9 @@ not ok 14 - 13 公示隔离：未公示不泄露；publish 快照；void 只动�
 # Subtest: 14 公示流：作废/恢复不产生事件；新公示推送；Last-Event-ID 补发不重不漏
 not ok 15 - 14 公示流：作废/恢复不产生事件；新公示推送；Last-Event-ID 补发不重不漏
   ---
-  duration_ms: 1.597
+  duration_ms: 0.6959
   type: 'test'
-  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:51350'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\clean3\\blackbox\\tests\\api.test.ts:1:51350'
   failureType: 'testCodeFailure'
   error: |-
     进入公示流测试前 revision 应为 41（来自上一测试的追踪值）
@@ -137,7 +137,7 @@ not ok 15 - 14 公示流：作废/恢复不产生事件；新公示推送；Last
   actual: 34
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:935:10)
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\clean3\blackbox\tests\api.test.ts:935:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -149,9 +149,9 @@ not ok 15 - 14 公示流：作废/恢复不产生事件；新公示推送；Last
 # Subtest: 15 工作版 SSE：无 Last-Event-ID 只收 1 条快照；带 N 补发 N+1..当前 不重不漏；新写入 ≤5s 到达
 not ok 16 - 15 工作版 SSE：无 Last-Event-ID 只收 1 条快照；带 N 补发 N+1..当前 不重不漏；新写入 ≤5s 到达
   ---
-  duration_ms: 1.371
+  duration_ms: 0.4279
   type: 'test'
-  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:55024'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\clean3\\blackbox\\tests\\api.test.ts:1:55024'
   failureType: 'testCodeFailure'
   error: |-
     进入工作版 SSE 测试前 revision 应为 44
@@ -164,7 +164,7 @@ not ok 16 - 15 工作版 SSE：无 Last-Event-ID 只收 1 条快照；带 N 补�
   actual: 34
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:1003:10)
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\clean3\blackbox\tests\api.test.ts:1003:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -176,9 +176,9 @@ not ok 16 - 15 工作版 SSE：无 Last-Event-ID 只收 1 条快照；带 N 补�
 # Subtest: 16 CSV：chief 与 judge 可取、?token= 可用、无令牌 401、格式与工作版 ranking 逐行一致
 not ok 17 - 16 CSV：chief 与 judge 可取、?token= 可用、无令牌 401、格式与工作版 ranking 逐行一致
   ---
-  duration_ms: 77.961
+  duration_ms: 37.5811
   type: 'test'
-  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:59268'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\clean3\\blackbox\\tests\\api.test.ts:1:59268'
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly equal:
@@ -191,7 +191,7 @@ not ok 17 - 16 CSV：chief 与 judge 可取、?token= 可用、无令牌 401、�
   actual: 35
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:1105:10)
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\clean3\blackbox\tests\api.test.ts:1105:10)
     process.processTicksAndRejections (node:internal/process/task_queues:103:5)
     async Test.run (node:internal/test_runner/test:1054:7)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
@@ -199,9 +199,9 @@ not ok 17 - 16 CSV：chief 与 judge 可取、?token= 可用、无令牌 401、�
 # Subtest: 17 性能：预热后 20 次 GET 与 20 次新增尝试，P95 ≤1000ms 并输出 PERF 行
 not ok 18 - 17 性能：预热后 20 次 GET 与 20 次新增尝试，P95 ≤1000ms 并输出 PERF 行
   ---
-  duration_ms: 4.2897
+  duration_ms: 1.0904
   type: 'test'
-  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:61369'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\clean3\\blackbox\\tests\\api.test.ts:1:61369'
   failureType: 'testCodeFailure'
   error: |-
     进入性能测试前 revision 应为 48
@@ -214,7 +214,7 @@ not ok 18 - 17 性能：预热后 20 次 GET 与 20 次新增尝试，P95 ≤100
   actual: 34
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:1112:10)
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\clean3\blackbox\tests\api.test.ts:1112:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -226,9 +226,9 @@ not ok 18 - 17 性能：预热后 20 次 GET 与 20 次新增尝试，P95 ≤100
 # Subtest: 18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿后全部写接口 409 EVENT_FINALIZED
 not ok 19 - 18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿后全部写接口 409 EVENT_FINALIZED
   ---
-  duration_ms: 2.0645
+  duration_ms: 0.5868
   type: 'test'
-  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:63132'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\clean3\\blackbox\\tests\\api.test.ts:1:63132'
   failureType: 'testCodeFailure'
   error: |-
     进入定稿测试前 revision 应为 70
@@ -241,7 +241,7 @@ not ok 19 - 18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿�
   actual: 34
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:1155:10)
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\clean3\blackbox\tests\api.test.ts:1155:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -253,9 +253,9 @@ not ok 19 - 18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿�
 # Subtest: 19 定稿后只读与 SSE 快照仍可读（收尾核对）
 not ok 20 - 19 定稿后只读与 SSE 快照仍可读（收尾核对）
   ---
-  duration_ms: 17.4328
+  duration_ms: 8.0999
   type: 'test'
-  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:69821'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\clean3\\blackbox\\tests\\api.test.ts:1:69821'
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly equal:
@@ -268,7 +268,7 @@ not ok 20 - 19 定稿后只读与 SSE 快照仍可读（收尾核对）
   actual: 'open'
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:1254:10)
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\clean3\blackbox\tests\api.test.ts:1254:10)
     process.processTicksAndRejections (node:internal/process/task_queues:103:5)
     async Test.run (node:internal/test_runner/test:1054:7)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
@@ -281,4 +281,4 @@ not ok 20 - 19 定稿后只读与 SSE 快照仍可读（收尾核对）
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 4739.5378
+# duration_ms 2230.3024

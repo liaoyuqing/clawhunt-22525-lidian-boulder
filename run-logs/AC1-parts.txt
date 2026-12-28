@@ -1,4 +1,4 @@
-OK   exists README.md :: 8900B
+OK   exists README.md :: 9147B
 OK   exists dossier/TASK.md :: 4860B
 OK   exists dossier/CONTRACT.md :: 19032B
 OK   exists dossier/TRAJECTORIES.md :: 5437B
@@ -56,7 +56,7 @@ OK   exists run-logs/acceptance-ref-api.log :: 5171B
 OK   exists run-logs/acceptance-ref-ui.log :: 2518B
 OK   exists run-logs/acceptance-alt-api.log :: 5163B
 OK   exists run-logs/acceptance-alt-ui.log :: 2517B
-OK   exists run-logs/AC4-opposition.json :: 17633B
+OK   exists run-logs/AC4-opposition.json :: 17628B
 OK   package script target exists: db:up :: tools/db.mjs
 OK   package script target exists: db:down :: tools/db.mjs
 OK   package script target exists: dev:base :: tools/dev.mjs

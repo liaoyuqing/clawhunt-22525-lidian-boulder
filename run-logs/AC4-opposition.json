@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T13:48:27.677Z",
+  "generatedAt": "2026-12-28T14:47:38.366Z",
   "verifier": "blackbox/tests/api.test.ts + blackbox/tests/ui.test.ts",
   "mutants": {
     "total": 10,
@@ -36,7 +36,7 @@
         ],
         "mustFailMissing": [],
         "rejected": true,
-        "duration_ms": 20105
+        "duration_ms": 22035
       },
       {
         "id": "m02",
@@ -62,7 +62,7 @@
         ],
         "mustFailMissing": [],
         "rejected": true,
-        "duration_ms": 26496
+        "duration_ms": 13279
       },
       {
         "id": "m03",
@@ -91,7 +91,7 @@
         ],
         "mustFailMissing": [],
         "rejected": true,
-        "duration_ms": 16927
+        "duration_ms": 13671
       },
       {
         "id": "m04",
@@ -118,7 +118,7 @@
         ],
         "mustFailMissing": [],
         "rejected": true,
-        "duration_ms": 23798
+        "duration_ms": 11364
       },
       {
         "id": "m05",
@@ -142,7 +142,7 @@
         ],
         "mustFailMissing": [],
         "rejected": true,
-        "duration_ms": 26555
+        "duration_ms": 9641
       },
       {
         "id": "m06",
@@ -168,7 +168,7 @@
         ],
         "mustFailMissing": [],
         "rejected": true,
-        "duration_ms": 24677
+        "duration_ms": 11291
       },
       {
         "id": "m07",
@@ -196,7 +196,7 @@
         ],
         "mustFailMissing": [],
         "rejected": true,
-        "duration_ms": 29266
+        "duration_ms": 10398
       },
       {
         "id": "m08",
@@ -225,7 +225,7 @@
         ],
         "mustFailMissing": [],
         "rejected": true,
-        "duration_ms": 32133
+        "duration_ms": 9130
       },
       {
         "id": "m09",
@@ -246,7 +246,7 @@
         ],
         "mustFailMissing": [],
         "rejected": true,
-        "duration_ms": 27523
+        "duration_ms": 11558
       },
       {
         "id": "m10",
@@ -272,7 +272,7 @@
         ],
         "mustFailMissing": [],
         "rejected": true,
-        "duration_ms": 24362
+        "duration_ms": 7726
       }
     ]
   },
@@ -287,10 +287,10 @@
       "ok": true,
       "failures": [],
       "perf": {
-        "p95GetMs": 32.1,
-        "p95WriteMs": 222.5
+        "p95GetMs": 11.3,
+        "p95WriteMs": 29.8
       },
-      "duration_ms": 33509
+      "duration_ms": 13521
     },
     {
       "variant": "ref",
@@ -302,7 +302,7 @@
       "ok": true,
       "failures": [],
       "perf": null,
-      "duration_ms": 77101
+      "duration_ms": 16868
     },
     {
       "variant": "alt",
@@ -314,10 +314,10 @@
       "ok": true,
       "failures": [],
       "perf": {
-        "p95GetMs": 16.4,
-        "p95WriteMs": 63.2
+        "p95GetMs": 17.6,
+        "p95WriteMs": 152
       },
-      "duration_ms": 84479
+      "duration_ms": 23105
     },
     {
       "variant": "alt",
@@ -329,7 +329,7 @@
       "ok": true,
       "failures": [],
       "perf": null,
-      "duration_ms": 40676
+      "duration_ms": 21048
     }
   ],
   "accepted": 2,
