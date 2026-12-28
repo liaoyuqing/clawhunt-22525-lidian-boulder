@@ -4,6 +4,7 @@ dist/
 .tmp/
 *.log
 !run-logs/*.log
+!evidence/*.log
 *.tsbuildinfo
 .DS_Store
 clean/

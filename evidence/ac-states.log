@@ -1,0 +1,16 @@
+# 证据状态文本日志（同值于截图）
+# 格式: 维度 | 状态项 | 期望值 | 实测值 | 证据文件
+ui | 1366x768 裁判长 role | 裁判长 | 裁判长 | evidence/screenshots/desktop-chief-1366x768.png
+ui | 1366x768 live-revision | 含当前 revision | 修订 3 | evidence/screenshots/desktop-chief-1366x768.png
+ui | 1366x768 横向溢出 | scrollWidth<=innerWidth | scrollWidth=1366 innerWidth=1366 | evidence/screenshots/desktop-chief-1366x768.png
+a11y | 焦点可见 outline | 非 none 且 >=2px | solid 3px | evidence/screenshots/desktop-chief-1366x768.png
+ui | 1024x768 线路裁判 role | 线路裁判 | 线路裁判 | evidence/screenshots/tablet-judge-1024x768.png
+ui | 1024x768 完攀锁定 | 已完攀，已锁定 + 三键 disabled | 已完攀，已锁定；[{"k":"kind-miss","w":318,"h":68,"disabled":true},{"k":"kind-zone","w":318,"h":68,"disabled":true},{"k":"kind-top","w":318,"h":68,"disabled":true}] | evidence/screenshots/tablet-judge-1024x768.png
+a11y | 1024x768 触控目标 | 宽高均 >=48 | min=68px | evidence/screenshots/tablet-judge-1024x768.png
+ui | 1024x768 横向溢出 | scrollWidth<=innerWidth | scrollWidth=1024 innerWidth=1024 | evidence/screenshots/tablet-judge-1024x768.png
+a11y | 768x1024 触控目标 | 宽高均 >=48 | min=68px | evidence/screenshots/tablet-judge-768x1024.png
+ui | 768x1024 横向溢出 | scrollWidth<=innerWidth | scrollWidth=768 innerWidth=768 | evidence/screenshots/tablet-judge-768x1024.png
+ui | 390x844 观众 role | 观众 | 观众 | evidence/screenshots/phone-spectator-390x844.png
+ui | 390x844 公示版号 | 含 公示版 N | 公示版 4 | evidence/screenshots/phone-spectator-390x844.png
+security | 390x844 观众只读公开接口 | 工作版请求数=0 | 工作版请求数=0 | evidence/screenshots/phone-spectator-390x844.png
+ui | 390x844 横向溢出 | scrollWidth<=innerWidth | scrollWidth=390 innerWidth=390 | evidence/screenshots/phone-spectator-390x844.png
