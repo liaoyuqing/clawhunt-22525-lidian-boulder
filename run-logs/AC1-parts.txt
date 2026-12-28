@@ -41,8 +41,10 @@ OK   exists rights/LICENSES.md :: 2893B
 OK   exists rights/ORIGINALITY.md :: 1317B
 OK   exists rights/SBOM.json :: 73091B
 OK   exists docker-compose.yml :: 416B
+OK   exists tools/db.mjs :: 679B
+OK   exists tools/dev.mjs :: 2728B
 OK   exists tools/smoke-legacy.mjs :: 5282B
-OK   exists tools/verify-parts.mjs :: 6490B
+OK   exists tools/verify-parts.mjs :: 6898B
 OK   exists tools/verify-rights.mjs :: 4504B
 OK   exists tools/verify-cold.mjs :: 6465B
 OK   exists tools/verify-opposition.mjs :: 5211B
@@ -54,7 +56,18 @@ OK   exists run-logs/acceptance-ref-api.log :: 5171B
 OK   exists run-logs/acceptance-ref-ui.log :: 2518B
 OK   exists run-logs/acceptance-alt-api.log :: 5163B
 OK   exists run-logs/acceptance-alt-ui.log :: 2517B
-OK   exists run-logs/AC4-opposition.json :: 17730B
+OK   exists run-logs/AC4-opposition.json :: 17633B
+OK   package script target exists: db:up :: tools/db.mjs
+OK   package script target exists: db:down :: tools/db.mjs
+OK   package script target exists: dev:base :: tools/dev.mjs
+OK   package script target exists: dev:ref :: tools/dev.mjs
+OK   package script target exists: smoke:legacy :: tools/smoke-legacy.mjs
+OK   package script target exists: verify:parts :: tools/verify-parts.mjs
+OK   package script target exists: verify:rights :: tools/verify-rights.mjs
+OK   package script target exists: verify:cold :: tools/verify-cold.mjs
+OK   package script target exists: verify:opposition :: tools/verify-opposition.mjs
+OK   package script target exists: verify:acceptance :: tools/verify.mjs
+OK   package script target exists: verify:all :: tools/verify-all.mjs
 OK   contract mentions Last-Event-ID
 OK   contract mentions expectedRevision
 OK   contract mentions ROUTE_LOCKED

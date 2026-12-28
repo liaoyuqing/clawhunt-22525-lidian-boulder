@@ -37,6 +37,8 @@ npm run dev:ref          # 构建并启动参考解：装种子 → 启动 → �
 npm run dev:base         # （可选）构建并启动旧版 app-base
 ```
 
+`dev:ref` / `dev:base` 默认前台常驻，Ctrl+C 停止；非交互验收可 `LIDIAN_DEV_ONCE=1 npm run dev:ref`（构建、种子、健康检查通过后打印地址与账号并退出 0）。`npm run db:down` 停止并删除 Mongo 数据卷。
+
 终端会打印实际访问地址与端口；业务用端口由脚本选择本机空闲端口。测试账号（合成）：
 
 | 用户名 | 口令 | 角色 | 线路 |

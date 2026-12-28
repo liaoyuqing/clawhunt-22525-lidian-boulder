@@ -15,11 +15,18 @@ for (const rel of [
   'app-alt/overlay/manifest.json', 'app-alt/overlay/server/src/index.ts', 'app-alt/overlay/server/src/projector.ts', 'app-alt/overlay/web/src/main.tsx', 'app-alt/README.md',
   'blackbox/README.md', 'blackbox/RUBRIC.md', 'blackbox/REVIEW.md', 'blackbox/lib/http.ts', 'blackbox/lib/browser.ts', 'blackbox/lib/model.ts', 'blackbox/tests/api.test.ts', 'blackbox/tests/ui.test.ts', 'blackbox/tsconfig.json',
   'rights/PROVENANCE.csv', 'rights/LICENSES.md', 'rights/ORIGINALITY.md', 'rights/SBOM.json',
-  'docker-compose.yml', 'tools/smoke-legacy.mjs', 'tools/verify-parts.mjs', 'tools/verify-rights.mjs', 'tools/verify-cold.mjs', 'tools/verify-opposition.mjs', 'tools/verify-all.mjs', 'tools/verify.mjs', 'tools/generate-sbom.mjs',
+  'docker-compose.yml', 'tools/db.mjs', 'tools/dev.mjs', 'tools/smoke-legacy.mjs', 'tools/verify-parts.mjs', 'tools/verify-rights.mjs', 'tools/verify-cold.mjs', 'tools/verify-opposition.mjs', 'tools/verify-all.mjs', 'tools/verify.mjs', 'tools/generate-sbom.mjs',
   'evidence/ac-states.log',
   'run-logs/acceptance-ref-api.log', 'run-logs/acceptance-ref-ui.log', 'run-logs/acceptance-alt-api.log', 'run-logs/acceptance-alt-ui.log', 'run-logs/AC4-opposition.json',
 ]) {
   check(exists(rel), 'exists ' + rel, exists(rel) ? String(fs.statSync(path.join(REPO_ROOT, rel)).size) + 'B' : 'missing');
+}
+
+// package.json 的每个 node tools/... script 目标必须存在（防止悬空入口）
+const rootPkg = JSON.parse(read('package.json'));
+for (const [name, cmd] of Object.entries(rootPkg.scripts || {})) {
+  const m = String(cmd).match(/(?:^|\s)node\s+(tools\/[^\s]+\.mjs)/);
+  check(!!m && exists(m[1]), 'package script target exists: ' + name, m ? m[1] : String(cmd));
 }
 
 // 任务说明四要素
