@@ -1,0 +1,153 @@
+=== app-alt 自测开始 ===
+== 1. 复制 app-base → .tmp/app → 覆盖 overlay → remove ==
+  [PASS] 复制时排除了 app-base/dist
+  [PASS] node_modules junction 可用
+  [PASS] manifest.remove 已删除 legacy.ts
+== 2. npm run build ==
+build exit=0
+
+> lidian-boulder-app@0.1.0 build
+> tsc -p tsconfig.server.json && vite build
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 7 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m 0.40 kB[22m[1m[22m[2m │ gzip:  0.33 kB[22m
+[2mdist/[22m[35massets/index-Cpm995E-.css  [39m[1m[2m 3.52 kB[22m[1m[22m[2m │ gzip:  1.36 kB[22m
+[2mdist/[22m[36massets/index-Qdpj-YEa.js   [39m[1m[2m30.16 kB[22m[1m[22m[2m │ gzip: 11.03 kB[22m
+[32m✓ built in 920ms[39m
+
+
+  [PASS] npm run build 退出码 0
+  [PASS] dist/index.js 存在（app 根产物布局）
+  [PASS] dist/server/index.js 兼容 shim 存在
+  [PASS] web/dist/index.html 存在
+== 3. docker run mongo:7 --replSet rs0 (27726) ==
+docker run exit=0 id=44f4e92f5d1900c0a993
+  [PASS] docker run mongo:7 成功
+  [PASS] replSetInitiate 后主节点就绪
+replica set 就绪耗时 4119ms
+== 4. node dist/server/seed.js --drop ==
+seed exit=0 lidian alt seed done {"drop":true,"counts":{"users":5,"events":1,"routes":4,"athletes":12,"attempts":0,"audits":0,"publishedSnapshots":0},"collections":12}
+  [PASS] seed --drop 退出码 0
+seed counts {"users":5,"events":1,"routes":4,"athletes":12,"attempts":0,"audits":0,"publishedSnapshots":0}
+  [PASS] 种子数量 users5/event1/routes4/athletes12
+  [PASS] 种子无尝试/审计/公示
+  [PASS] attempts 唯一索引 {eventId,idempotencyKey} 存在
+  [PASS] attempts 查询索引存在
+  [PASS] 口令仅存 scrypt 散列+盐，无明文
+== 5. PORT=28091 node dist/server/index.js ==
+  [PASS] 服务已就绪 /api/health
+== 6. 最小烟雾 ==
+  [PASS] health 200 {ok:true,db:true,service:lidian-boulder}
+  [PASS] health 延迟 43ms <=1000ms
+  [PASS] 错口令 401 INVALID_CREDENTIALS
+  [PASS] chief 登录 200 带 token/user
+  [PASS] judge-r1 登录 200 assignedRoutes=[R1]
+  [PASS] 无令牌 GET 工作版 401 UNAUTHENTICATED
+  [PASS] 初始 revision0 scheduled
+  [PASS] 初始 12 选手 4 线路 空尝试空审计
+  [PASS] event 摘要字段齐全
+  [PASS] 初始排名全 0 且按编号
+  [PASS] 未公示 public board published:false ranking []
+  [PASS] 未公示 board 不泄露选手
+  [PASS] judge 开赛 403 FORBIDDEN
+  [PASS] 开赛 expectedRevision 错 409 REVISION_CONFLICT currentRevision 0
+  [PASS] 开赛 200 revision 1 status open
+  [PASS] 重复开赛 409 INVALID_STATE
+  [PASS] athleteId 非法 400 VALIDATION_ERROR
+  [PASS] kind 非法 400 VALIDATION_ERROR
+  [PASS] idempotencyKey 过短 400 VALIDATION_ERROR
+  [PASS] judge 非分配线路 403 FORBIDDEN
+  [PASS] judge-r1 A01 R1 未到区 201 rev2
+  [PASS] attempt 字段 seq1 valid recordedBy judge-r1
+  [PASS] attempts 聚合 A01=1
+  [PASS] 幂等重放 200 deduplicated true 原记录 版本不变
+  [PASS] 重放后 attempt 仍 1 条 rev 仍 2
+  [PASS] judge 视图 routes 仅分配线路 R1
+  [PASS] judge 视图 ranking[] audits[] attempts 过滤
+  [PASS] 跨线并发 201 与 409 REVISION_CONFLICT 各一
+  [PASS] 409 带 currentRevision=3
+  [PASS] 并发后 revision 只 +1 => 3
+  [PASS] 409 方 GET 刷新后同键重试 201
+  [PASS] A05 两线各有 zone => zones2 attempts2
+  [PASS] A05 R2/R3 各 1 条有效尝试（无整表覆盖）
+  [PASS] 同键并发 200/201 各一（唯一索引兜底）
+  [PASS] 同键并发另一笔 deduplicated true
+  [PASS] 同键并发版本只 +1
+  [PASS] 同键并发只产生 1 条尝试 seq1
+  [PASS] A02 R1 完攀 201 seq1
+  [PASS] 完攀后新键 409 ROUTE_LOCKED 带 currentRevision
+  [PASS] ROUTE_LOCKED 无写入版本不变
+  [PASS] 作废成功 attempt 留痕 voidedBy/voidedAt/voidReason（reason 去空白）
+  [PASS] void 审计 before/after 统计与 rank
+  [PASS] 作废后 revision+1 且 A02 tops 0
+  [PASS] GET audits 含该 void 审计
+  [PASS] 作废完攀后线路解锁，新尝试 seq=2（不复用）
+  [PASS] 恢复成功 status valid 清 void 字段 有 restore 审计
+  [PASS] 恢复后 A02 tops 回到 1
+  [PASS] 再次作废原完攀 200
+  [PASS] 同线新完攀 201
+  [PASS] 旧完攀恢复 409 RESTORE_CONFLICT
+  [PASS] RESTORE_CONFLICT 后原状态保持 voided
+== 7. SSE 工作版流：无 Last-Event-ID 只发最新；Last-Event-ID 补发；实时到达 ==
+  [PASS] 无 Last-Event-ID 只收到当前最新 1 条 id=11
+  [PASS] 工作流事件含完整 ranking 与状态
+  [PASS] SSE 期间两次改动 revision +2
+  [PASS] Last-Event-ID 补发恰好 2 条历史（不重不漏）实际=2
+  [PASS] 补发 revision 连续升序 12,13
+  [PASS] 补发每条含完整 ranking 且 revision 一致
+  [PASS] 写成功后新事件实时到达 id=14
+  [PASS] 实时送达耗时 156ms <=1000ms
+  [PASS] ?lastEventId= 查询参数补发也可用
+== 8. 公示隔离 → 再公示 → 定稿 → CSV ==
+  [PASS] 未公示就定稿 409 UNPUBLISHED_CHANGES
+  [PASS] 首次公示 200 publishedRevision=revision=15
+  [PASS] 公示快照 ranking=当时工作版 ranking
+  [PASS] public board published true revision 对
+  [PASS] public board ranking 与公示快照一致
+  [PASS] 公示后作废成功 工作版 revision+1
+  [PASS] 公示版仍是旧榜（隔离）
+  [PASS] 工作版已变 与公示版不同
+  [PASS] 旧版本提交 409 REVISION_CONFLICT
+  [PASS] 旧版本公示 409 REVISION_CONFLICT
+  [PASS] 再公示 200 新 publishedRevision
+  [PASS] 再公示后 board 更新
+  [PASS] 公示流 Last-Event-ID 补发 P2
+  [PASS] 公示流事件名 published 且 id=publishedRevision
+  [PASS] 定稿前新增尝试 201（制造未公示改动）
+  [PASS] 有未公示改动 定稿 409 UNPUBLISHED_CHANGES
+  [PASS] 定稿前公示 200
+  [PASS] 定稿 200 status final finalized true publishedRevision=revision
+  [PASS] 定稿后 board finalized true 与定稿 ranking 一致
+  [PASS] 定稿后新增尝试 409 EVENT_FINALIZED
+  [PASS] 定稿后公示 409 EVENT_FINALIZED
+  [PASS] 定稿后再定稿 409 EVENT_FINALIZED
+  [PASS] 定稿后开赛 409 EVENT_FINALIZED
+  [PASS] 定稿后作废 409 EVENT_FINALIZED
+  [PASS] 定稿后恢复 409 EVENT_FINALIZED
+  [PASS] 定稿后幂等重放仍 200 deduplicated（重放优先于状态）
+  [PASS] CSV 200 text/csv content-disposition
+  [PASS] CSV LF 结尾 无 CR 无 BOM
+  [PASS] CSV 表头 + 12 行
+  [PASS] CSV 行 == GET /api/events ranking 逐行一致
+  [PASS] CSV 行 == 定稿后 public board ranking
+  [PASS] judge 可导出 CSV（?token=）且内容一致
+  [PASS] judge 公示 403 FORBIDDEN
+  [PASS] judge 定稿 403 FORBIDDEN
+== 9. 读模型 / ops / 投影游标 实查 ==
+endRev=20 ops=20 readModels=21 cursor=20
+  [PASS] ops 数量 == 最终 revision（每次成功写 1 条 op）
+  [PASS] readModels 每 revision 一条（含 rev0）
+  [PASS] projectorCursor 已推进到 ops 末尾
+  [PASS] 最终 readModel.ranking 与 GET ranking 一致
+  [PASS] 最终 readModel 状态字段对
+  [PASS] publishedSnapshots 多次公示各一条 实际=4
+GET 工作版 20 次延迟 P95=31ms max=38ms
+  [PASS] GET 工作版 P95 <=1000ms
+=== app-alt 自测结束：通过 117 / 失败 0 ===
+SELFTEST_RESULT {"passed":117,"failed":0,"exit":0}
+docker rm -f lidian-alt-selftest 完成
+.tmp 已清理

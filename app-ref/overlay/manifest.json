@@ -1,0 +1,17 @@
+{
+  "copy": [
+    "server/src/app.ts",
+    "server/src/auth.ts",
+    "server/src/db.ts",
+    "server/src/domain.ts",
+    "server/src/index.ts",
+    "server/src/seed.ts",
+    "server/src/sse.ts",
+    "web/src/api.ts",
+    "web/src/main.tsx",
+    "web/src/styles.css"
+  ],
+  "remove": [
+    "server/src/legacy.ts"
+  ]
+}

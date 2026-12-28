@@ -1,0 +1,15 @@
+{
+  "id": "m07",
+  "name": "排行漏到区",
+  "rationale": "zones 只从 top 计数，忽略 kind='zone'：有到区无完攀的选手 zones 恒为 0，排名与 CSV 都按错误口径。",
+  "edits": [
+    {
+      "file": "server/src/domain.ts",
+      "find": "    else if (a.kind === 'zone') { row.zoneRoutes.add(a.routeId); }",
+      "replace": "    // 反例：到区不计入 zones（排行漏到区）"
+    }
+  ],
+  "mustFail": [
+    "08 计分与排名：三种 kind、top 计入 zones、attempts 口径、排序四层规则、12 行 rank 连续"
+  ]
+}

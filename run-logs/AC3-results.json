@@ -1,0 +1,318 @@
+{
+  "generatedAt": "2026-12-28T13:52:11.941Z",
+  "verifier": {
+    "standaloneDir": "blackbox/",
+    "apiTests": 20,
+    "uiTests": 8,
+    "totalTests": 28,
+    "rubricItems": 75,
+    "stack": [
+      "TypeScript",
+      "node:test",
+      "playwright-core"
+    ]
+  },
+  "targets": {
+    "ref": {
+      "description": "事务 + outbox 中继 + SSE（app-ref）",
+      "api": {
+        "exit": 0,
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "ok": true,
+        "failures": [],
+        "perf": {
+          "p95GetMs": 32.1,
+          "p95WriteMs": 222.5
+        },
+        "log": "run-logs/opposition-ref-api.log"
+      },
+      "ui": {
+        "exit": 0,
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "ok": true,
+        "failures": [],
+        "perf": null,
+        "log": "run-logs/opposition-ref-ui.log"
+      },
+      "passed": true
+    },
+    "alt": {
+      "description": "唯一索引幂等 + 条件更新版本 + 游标投影读模型 + SSE（app-alt）",
+      "api": {
+        "exit": 0,
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "ok": true,
+        "failures": [],
+        "perf": {
+          "p95GetMs": 16.4,
+          "p95WriteMs": 63.2
+        },
+        "log": "run-logs/opposition-alt-api.log"
+      },
+      "ui": {
+        "exit": 0,
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "ok": true,
+        "failures": [],
+        "perf": null,
+        "log": "run-logs/opposition-alt-ui.log"
+      },
+      "passed": true
+    }
+  },
+  "mutants": {
+    "total": 10,
+    "rejected": 10,
+    "details": [
+      {
+        "id": "m01",
+        "name": "前端藏按钮、服务端不验角色与线路分配",
+        "rejected": true,
+        "exit": 1,
+        "fail": 14,
+        "mustFail": [
+          "07 judge 记非分配线路 → 403 FORBIDDEN（有期望 revision 也不放行）"
+        ],
+        "mustFailMissing": [],
+        "detectedFailures": [
+          "07 judge 记非分配线路 → 403 FORBIDDEN（有期望 revision 也不放行）",
+          "08 计分与排名：三种 kind、top 计入 zones、attempts 口径、排序四层规则、12 行 rank 连续",
+          "09 完攀锁定：top 后任何 kind → 409 ROUTE_LOCKED；作废解锁后 seq 续增；RESTORE_CONFLICT 保持状态",
+          "10 幂等：同 key 重试 200 deduplicated=true 且版本不变；并发 5 次只产生 1 条",
+          "11 并发与版本：同 revision 两键并发只一成功；409 刷新后同 key 重试成功；过期写无副作用",
+          "12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after",
+          "12b judge 工作版视图在所有数据存在时仍隔离（只含分配线路，无 ranking/audits）",
+          "13 公示隔离：未公示不泄露；publish 快照；void 只动工作版；旧 revision 409；重新公示",
+          "14 公示流：作废/恢复不产生事件；新公示推送；Last-Event-ID 补发不重不漏",
+          "15 工作版 SSE：无 Last-Event-ID 只收 1 条快照；带 N 补发 N+1..当前 不重不漏；新写入 ≤5s 到达",
+          "16 CSV：chief 与 judge 可取、?token= 可用、无令牌 401、格式与工作版 ranking 逐行一致",
+          "17 性能：预热后 20 次 GET 与 20 次新增尝试，P95 ≤1000ms 并输出 PERF 行",
+          "18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿后全部写接口 409 EVENT_FINALIZED",
+          "19 定稿后只读与 SSE 快照仍可读（收尾核对）"
+        ],
+        "log": "run-logs/opposition-m01.log"
+      },
+      {
+        "id": "m02",
+        "name": "同键重试重复计次（忽略幂等键与唯一索引）",
+        "rejected": true,
+        "exit": 1,
+        "fail": 8,
+        "mustFail": [
+          "10 幂等：同 key 重试 200 deduplicated=true 且版本不变；并发 5 次只产生 1 条"
+        ],
+        "mustFailMissing": [],
+        "detectedFailures": [
+          "10 幂等：同 key 重试 200 deduplicated=true 且版本不变；并发 5 次只产生 1 条",
+          "12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after",
+          "13 公示隔离：未公示不泄露；publish 快照；void 只动工作版；旧 revision 409；重新公示",
+          "14 公示流：作废/恢复不产生事件；新公示推送；Last-Event-ID 补发不重不漏",
+          "15 工作版 SSE：无 Last-Event-ID 只收 1 条快照；带 N 补发 N+1..当前 不重不漏；新写入 ≤5s 到达",
+          "17 性能：预热后 20 次 GET 与 20 次新增尝试，P95 ≤1000ms 并输出 PERF 行",
+          "18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿后全部写接口 409 EVENT_FINALIZED",
+          "19 定稿后只读与 SSE 快照仍可读（收尾核对）"
+        ],
+        "log": "run-logs/opposition-m02.log"
+      },
+      {
+        "id": "m03",
+        "name": "整份覆盖吞掉同选手另线",
+        "rejected": true,
+        "exit": 1,
+        "fail": 11,
+        "mustFail": [
+          "11 并发与版本：同 revision 两键并发只一成功；409 刷新后同 key 重试成功；过期写无副作用"
+        ],
+        "mustFailMissing": [],
+        "detectedFailures": [
+          "08 计分与排名：三种 kind、top 计入 zones、attempts 口径、排序四层规则、12 行 rank 连续",
+          "09 完攀锁定：top 后任何 kind → 409 ROUTE_LOCKED；作废解锁后 seq 续增；RESTORE_CONFLICT 保持状态",
+          "10 幂等：同 key 重试 200 deduplicated=true 且版本不变；并发 5 次只产生 1 条",
+          "11 并发与版本：同 revision 两键并发只一成功；409 刷新后同 key 重试成功；过期写无副作用",
+          "12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after",
+          "13 公示隔离：未公示不泄露；publish 快照；void 只动工作版；旧 revision 409；重新公示",
+          "14 公示流：作废/恢复不产生事件；新公示推送；Last-Event-ID 补发不重不漏",
+          "15 工作版 SSE：无 Last-Event-ID 只收 1 条快照；带 N 补发 N+1..当前 不重不漏；新写入 ≤5s 到达",
+          "17 性能：预热后 20 次 GET 与 20 次新增尝试，P95 ≤1000ms 并输出 PERF 行",
+          "18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿后全部写接口 409 EVENT_FINALIZED",
+          "19 定稿后只读与 SSE 快照仍可读（收尾核对）"
+        ],
+        "log": "run-logs/opposition-m03.log"
+      },
+      {
+        "id": "m04",
+        "name": "忽略 expectedRevision 致并发/改判互盖",
+        "rejected": true,
+        "exit": 1,
+        "fail": 9,
+        "mustFail": [
+          "11 并发与版本：同 revision 两键并发只一成功；409 刷新后同 key 重试成功；过期写无副作用"
+        ],
+        "mustFailMissing": [],
+        "detectedFailures": [
+          "11 并发与版本：同 revision 两键并发只一成功；409 刷新后同 key 重试成功；过期写无副作用",
+          "12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after",
+          "13 公示隔离：未公示不泄露；publish 快照；void 只动工作版；旧 revision 409；重新公示",
+          "14 公示流：作废/恢复不产生事件；新公示推送；Last-Event-ID 补发不重不漏",
+          "15 工作版 SSE：无 Last-Event-ID 只收 1 条快照；带 N 补发 N+1..当前 不重不漏；新写入 ≤5s 到达",
+          "16 CSV：chief 与 judge 可取、?token= 可用、无令牌 401、格式与工作版 ranking 逐行一致",
+          "17 性能：预热后 20 次 GET 与 20 次新增尝试，P95 ≤1000ms 并输出 PERF 行",
+          "18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿后全部写接口 409 EVENT_FINALIZED",
+          "19 定稿后只读与 SSE 快照仍可读（收尾核对）"
+        ],
+        "log": "run-logs/opposition-m04.log"
+      },
+      {
+        "id": "m05",
+        "name": "手机观众榜公示后直读工作版（泄露未公示改判）",
+        "rejected": true,
+        "exit": 1,
+        "fail": 6,
+        "mustFail": [
+          "13 公示隔离：未公示不泄露；publish 快照；void 只动工作版；旧 revision 409；重新公示"
+        ],
+        "mustFailMissing": [],
+        "detectedFailures": [
+          "13 公示隔离：未公示不泄露；publish 快照；void 只动工作版；旧 revision 409；重新公示",
+          "14 公示流：作废/恢复不产生事件；新公示推送；Last-Event-ID 补发不重不漏",
+          "15 工作版 SSE：无 Last-Event-ID 只收 1 条快照；带 N 补发 N+1..当前 不重不漏；新写入 ≤5s 到达",
+          "17 性能：预热后 20 次 GET 与 20 次新增尝试，P95 ≤1000ms 并输出 PERF 行",
+          "18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿后全部写接口 409 EVENT_FINALIZED",
+          "19 定稿后只读与 SSE 快照仍可读（收尾核对）"
+        ],
+        "log": "run-logs/opposition-m05.log"
+      },
+      {
+        "id": "m06",
+        "name": "作废物理删除记录",
+        "rejected": true,
+        "exit": 1,
+        "fail": 8,
+        "mustFail": [
+          "12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after"
+        ],
+        "mustFailMissing": [],
+        "detectedFailures": [
+          "09 完攀锁定：top 后任何 kind → 409 ROUTE_LOCKED；作废解锁后 seq 续增；RESTORE_CONFLICT 保持状态",
+          "12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after",
+          "13 公示隔离：未公示不泄露；publish 快照；void 只动工作版；旧 revision 409；重新公示",
+          "14 公示流：作废/恢复不产生事件；新公示推送；Last-Event-ID 补发不重不漏",
+          "15 工作版 SSE：无 Last-Event-ID 只收 1 条快照；带 N 补发 N+1..当前 不重不漏；新写入 ≤5s 到达",
+          "17 性能：预热后 20 次 GET 与 20 次新增尝试，P95 ≤1000ms 并输出 PERF 行",
+          "18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿后全部写接口 409 EVENT_FINALIZED",
+          "19 定稿后只读与 SSE 快照仍可读（收尾核对）"
+        ],
+        "log": "run-logs/opposition-m06.log"
+      },
+      {
+        "id": "m07",
+        "name": "排行漏到区",
+        "rejected": true,
+        "exit": 1,
+        "fail": 10,
+        "mustFail": [
+          "08 计分与排名：三种 kind、top 计入 zones、attempts 口径、排序四层规则、12 行 rank 连续"
+        ],
+        "mustFailMissing": [],
+        "detectedFailures": [
+          "08 计分与排名：三种 kind、top 计入 zones、attempts 口径、排序四层规则、12 行 rank 连续",
+          "09 完攀锁定：top 后任何 kind → 409 ROUTE_LOCKED；作废解锁后 seq 续增；RESTORE_CONFLICT 保持状态",
+          "11 并发与版本：同 revision 两键并发只一成功；409 刷新后同 key 重试成功；过期写无副作用",
+          "12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after",
+          "13 公示隔离：未公示不泄露；publish 快照；void 只动工作版；旧 revision 409；重新公示",
+          "14 公示流：作废/恢复不产生事件；新公示推送；Last-Event-ID 补发不重不漏",
+          "15 工作版 SSE：无 Last-Event-ID 只收 1 条快照；带 N 补发 N+1..当前 不重不漏；新写入 ≤5s 到达",
+          "17 性能：预热后 20 次 GET 与 20 次新增尝试，P95 ≤1000ms 并输出 PERF 行",
+          "18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿后全部写接口 409 EVENT_FINALIZED",
+          "19 定稿后只读与 SSE 快照仍可读（收尾核对）"
+        ],
+        "log": "run-logs/opposition-m07.log"
+      },
+      {
+        "id": "m08",
+        "name": "完攀后仍可继续加点",
+        "rejected": true,
+        "exit": 1,
+        "fail": 11,
+        "mustFail": [
+          "09 完攀锁定：top 后任何 kind → 409 ROUTE_LOCKED；作废解锁后 seq 续增；RESTORE_CONFLICT 保持状态"
+        ],
+        "mustFailMissing": [],
+        "detectedFailures": [
+          "09 完攀锁定：top 后任何 kind → 409 ROUTE_LOCKED；作废解锁后 seq 续增；RESTORE_CONFLICT 保持状态",
+          "10 幂等：同 key 重试 200 deduplicated=true 且版本不变；并发 5 次只产生 1 条",
+          "11 并发与版本：同 revision 两键并发只一成功；409 刷新后同 key 重试成功；过期写无副作用",
+          "12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after",
+          "13 公示隔离：未公示不泄露；publish 快照；void 只动工作版；旧 revision 409；重新公示",
+          "14 公示流：作废/恢复不产生事件；新公示推送；Last-Event-ID 补发不重不漏",
+          "15 工作版 SSE：无 Last-Event-ID 只收 1 条快照；带 N 补发 N+1..当前 不重不漏；新写入 ≤5s 到达",
+          "16 CSV：chief 与 judge 可取、?token= 可用、无令牌 401、格式与工作版 ranking 逐行一致",
+          "17 性能：预热后 20 次 GET 与 20 次新增尝试，P95 ≤1000ms 并输出 PERF 行",
+          "18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿后全部写接口 409 EVENT_FINALIZED",
+          "19 定稿后只读与 SSE 快照仍可读（收尾核对）"
+        ],
+        "log": "run-logs/opposition-m08.log"
+      },
+      {
+        "id": "m09",
+        "name": "CSV 与榜单不同源",
+        "rejected": true,
+        "exit": 1,
+        "fail": 3,
+        "mustFail": [
+          "16 CSV：chief 与 judge 可取、?token= 可用、无令牌 401、格式与工作版 ranking 逐行一致"
+        ],
+        "mustFailMissing": [],
+        "detectedFailures": [
+          "16 CSV：chief 与 judge 可取、?token= 可用、无令牌 401、格式与工作版 ranking 逐行一致",
+          "18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿后全部写接口 409 EVENT_FINALIZED",
+          "19 定稿后只读与 SSE 快照仍可读（收尾核对）"
+        ],
+        "log": "run-logs/opposition-m09.log"
+      },
+      {
+        "id": "m10",
+        "name": "非裁判长也可仲裁",
+        "rejected": true,
+        "exit": 1,
+        "fail": 8,
+        "mustFail": [
+          "12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after"
+        ],
+        "mustFailMissing": [],
+        "detectedFailures": [
+          "12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after",
+          "13 公示隔离：未公示不泄露；publish 快照；void 只动工作版；旧 revision 409；重新公示",
+          "14 公示流：作废/恢复不产生事件；新公示推送；Last-Event-ID 补发不重不漏",
+          "15 工作版 SSE：无 Last-Event-ID 只收 1 条快照；带 N 补发 N+1..当前 不重不漏；新写入 ≤5s 到达",
+          "16 CSV：chief 与 judge 可取、?token= 可用、无令牌 401、格式与工作版 ranking 逐行一致",
+          "17 性能：预热后 20 次 GET 与 20 次新增尝试，P95 ≤1000ms 并输出 PERF 行",
+          "18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿后全部写接口 409 EVENT_FINALIZED",
+          "19 定稿后只读与 SSE 快照仍可读（收尾核对）"
+        ],
+        "log": "run-logs/opposition-m10.log"
+      }
+    ]
+  },
+  "performance": {
+    "thresholdMs": 1000,
+    "ref": {
+      "p95GetMs": 32.1,
+      "p95WriteMs": 222.5
+    },
+    "alt": {
+      "p95GetMs": 16.4,
+      "p95WriteMs": 63.2
+    },
+    "note": "单机单节点副本集，预热后 20 次采样 P95；非生产压测"
+  },
+  "verdict": "REJECT_10; ACCEPT_2"
+}

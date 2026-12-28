@@ -1,0 +1,85 @@
+OK   exists README.md :: 8900B
+OK   exists dossier/TASK.md :: 4860B
+OK   exists dossier/CONTRACT.md :: 19032B
+OK   exists dossier/TRAJECTORIES.md :: 5437B
+OK   exists dossier/SEED.md :: 2165B
+OK   exists dossier/ACCEPTANCE.md :: 4841B
+OK   exists app-base/package.json :: 616B
+OK   exists app-base/package-lock.json :: 110579B
+OK   exists app-base/tsconfig.server.json :: 403B
+OK   exists app-base/vite.config.ts :: 244B
+OK   exists app-base/server/src/index.ts :: 1141B
+OK   exists app-base/server/src/legacy.ts :: 10515B
+OK   exists app-base/server/src/seed.ts :: 561B
+OK   exists app-base/server/src/seed-data.ts :: 1754B
+OK   exists app-base/web/src/main.tsx :: 6316B
+OK   exists app-base/web/src/styles.css :: 1954B
+OK   exists app-base/README.md :: 3706B
+OK   exists app-ref/apply.mjs :: 1059B
+OK   exists app-ref/overlay/manifest.json :: 318B
+OK   exists app-ref/overlay/server/src/app.ts :: 24805B
+OK   exists app-ref/overlay/server/src/domain.ts :: 6096B
+OK   exists app-ref/overlay/server/src/sse.ts :: 3021B
+OK   exists app-ref/overlay/web/src/main.tsx :: 25620B
+OK   exists app-ref/README.md :: 5241B
+OK   exists app-alt/overlay/manifest.json :: 486B
+OK   exists app-alt/overlay/server/src/index.ts :: 10056B
+OK   exists app-alt/overlay/server/src/projector.ts :: 4329B
+OK   exists app-alt/overlay/web/src/main.tsx :: 28152B
+OK   exists app-alt/README.md :: 6146B
+OK   exists blackbox/README.md :: 7425B
+OK   exists blackbox/RUBRIC.md :: 9425B
+OK   exists blackbox/REVIEW.md :: 9241B
+OK   exists blackbox/lib/http.ts :: 10066B
+OK   exists blackbox/lib/browser.ts :: 2846B
+OK   exists blackbox/lib/model.ts :: 1818B
+OK   exists blackbox/tests/api.test.ts :: 76585B
+OK   exists blackbox/tests/ui.test.ts :: 22836B
+OK   exists blackbox/tsconfig.json :: 590B
+OK   exists rights/PROVENANCE.csv :: 3299B
+OK   exists rights/LICENSES.md :: 2893B
+OK   exists rights/ORIGINALITY.md :: 1317B
+OK   exists rights/SBOM.json :: 73091B
+OK   exists docker-compose.yml :: 416B
+OK   exists tools/smoke-legacy.mjs :: 5282B
+OK   exists tools/verify-parts.mjs :: 6490B
+OK   exists tools/verify-rights.mjs :: 4504B
+OK   exists tools/verify-cold.mjs :: 6465B
+OK   exists tools/verify-opposition.mjs :: 5211B
+OK   exists tools/verify-all.mjs :: 1223B
+OK   exists tools/verify.mjs :: 6435B
+OK   exists tools/generate-sbom.mjs :: 2049B
+OK   exists evidence/ac-states.log :: 1945B
+OK   exists run-logs/acceptance-ref-api.log :: 5171B
+OK   exists run-logs/acceptance-ref-ui.log :: 2518B
+OK   exists run-logs/acceptance-alt-api.log :: 5163B
+OK   exists run-logs/acceptance-alt-ui.log :: 2517B
+OK   exists run-logs/AC4-opposition.json :: 17730B
+OK   contract mentions Last-Event-ID
+OK   contract mentions expectedRevision
+OK   contract mentions ROUTE_LOCKED
+OK   contract mentions data-testid anchors
+OK   task lists four viewports
+OK   rubric yes/no items >= 50 :: 75
+OK   API tests count :: 20
+OK   UI tests count :: 8
+INFO verifier tests total=28
+OK   counterexamples count == 10 :: m01.json,m02.json,m03.json,m04.json,m05.json,m06.json,m07.json,m08.json,m09.json,m10.json
+OK   every counterexample has edits + mustFail
+OK   opposition script emits promised verdict string
+OK   opposition script writes logs + AC4 json
+OK   app-base does not contain new-version answer code
+OK   legacy whole-table endpoint present in app-base
+OK   SBOM valid CycloneDX with components :: 253
+OK   SBOM includes express
+OK   SBOM includes mongodb
+OK   SBOM includes preact
+OK   SBOM includes vite
+OK   SBOM includes playwright-core
+OK   SBOM includes typescript
+OK   PROVENANCE.csv has license + AI training columns
+OK   log non-empty run-logs/AC2-cold.txt
+OK   log non-empty run-logs/AC5-rights.txt
+OK   log non-empty run-logs/AC1-parts.txt
+SUMMARY failures=0 rubric_items=75 api_tests=20 ui_tests=8 counterexamples=10 sbom_components=253
+PARTS_OK

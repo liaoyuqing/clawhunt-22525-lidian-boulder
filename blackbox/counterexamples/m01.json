@@ -1,0 +1,15 @@
+{
+  "id": "m01",
+  "name": "前端藏按钮、服务端不验角色与线路分配",
+  "rationale": "模拟只在前端隐藏按钮、服务端仍信任 judge 令牌：judge-r1 可向 R2 记分。",
+  "edits": [
+    {
+      "file": "server/src/app.ts",
+      "find": "    if (user.role !== 'chief' && !(user.role === 'judge' && user.assignedRoutes.includes(input.routeId))) throw new AppError(403, 'FORBIDDEN', '无权记录该线路');",
+      "replace": "    // 反例：前端虽隐藏按钮，服务端不再校验角色与线路分配"
+    }
+  ],
+  "mustFail": [
+    "07 judge 记非分配线路 → 403 FORBIDDEN（有期望 revision 也不放行）"
+  ]
+}

@@ -1,0 +1,351 @@
+TAP version 13
+# Subtest: 01 health 健康检查与初始工作版
+ok 1 - 01 health 健康检查与初始工作版
+  ---
+  duration_ms: 746.4602
+  type: 'test'
+  ...
+# Subtest: 02 登录失败：401 INVALID_CREDENTIALS 且不改变状态
+ok 2 - 02 登录失败：401 INVALID_CREDENTIALS 且不改变状态
+  ---
+  duration_ms: 276.0607
+  type: 'test'
+  ...
+# Subtest: 03 未认证 401 与未知赛事 404
+ok 3 - 03 未认证 401 与未知赛事 404
+  ---
+  duration_ms: 86.8836
+  type: 'test'
+  ...
+# Subtest: 04 judge 读取隔离：只含分配线路，ranking=[]，audits=[]
+ok 4 - 04 judge 读取隔离：只含分配线路，ranking=[]，audits=[]
+  ---
+  duration_ms: 72.841
+  type: 'test'
+  ...
+# Subtest: 05 开赛：开赛前写尝试 EVENT_NOT_OPEN；仅 chief；状态机与版本
+ok 5 - 05 开赛：开赛前写尝试 EVENT_NOT_OPEN；仅 chief；状态机与版本
+  ---
+  duration_ms: 173.8731
+  type: 'test'
+  ...
+# Subtest: 06 新增尝试字段校验：非法枚举/缺字段 → 400 VALIDATION_ERROR 且无副作用
+ok 6 - 06 新增尝试字段校验：非法枚举/缺字段 → 400 VALIDATION_ERROR 且无副作用
+  ---
+  duration_ms: 52.224
+  type: 'test'
+  ...
+# Subtest: 07 judge 记非分配线路 → 403 FORBIDDEN（有期望 revision 也不放行）
+ok 7 - 07 judge 记非分配线路 → 403 FORBIDDEN（有期望 revision 也不放行）
+  ---
+  duration_ms: 42.8887
+  type: 'test'
+  ...
+# Subtest: 08 计分与排名：三种 kind、top 计入 zones、attempts 口径、排序四层规则、12 行 rank 连续
+not ok 8 - 08 计分与排名：三种 kind、top 计入 zones、attempts 口径、排序四层规则、12 行 rank 连续
+  ---
+  duration_ms: 1090.2504
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:18431'
+  failureType: 'testCodeFailure'
+  error: |-
+    应恰有 21 条尝试
+    
+    18 !== 21
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 21
+  actual: 18
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:462:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 09 完攀锁定：top 后任何 kind → 409 ROUTE_LOCKED；作废解锁后 seq 续增；RESTORE_CONFLICT 保持状态
+not ok 9 - 09 完攀锁定：top 后任何 kind → 409 ROUTE_LOCKED；作废解锁后 seq 续增；RESTORE_CONFLICT 保持状态
+  ---
+  duration_ms: 170.7665
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:23032'
+  failureType: 'testCodeFailure'
+  error: |-
+    A12 完攀后应 1 top/1 zone/3 attempts 第 6 名
+    + actual - expected
+    
+      {
+        athleteId: 'A12',
+        attempts: 3,
+    +   rank: 5,
+    -   rank: 6,
+        tops: 1,
+        zones: 1
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    rank: 6
+    athleteId: 'A12'
+    tops: 1
+    zones: 1
+    attempts: 3
+  actual:
+    rank: 5
+    athleteId: 'A12'
+    tops: 1
+    zones: 1
+    attempts: 3
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:503:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 10 幂等：同 key 重试 200 deduplicated=true 且版本不变；并发 5 次只产生 1 条
+not ok 10 - 10 幂等：同 key 重试 200 deduplicated=true 且版本不变；并发 5 次只产生 1 条
+  ---
+  duration_ms: 106.992
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:27357'
+  failureType: 'testCodeFailure'
+  error: |-
+    幂等重放不新增记录
+    
+    21 !== 22
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 22
+  actual: 21
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:598:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 11 并发与版本：同 revision 两键并发只一成功；409 刷新后同 key 重试成功；过期写无副作用
+not ok 11 - 11 并发与版本：同 revision 两键并发只一成功；409 刷新后同 key 重试成功；过期写无副作用
+  ---
+  duration_ms: 124.138
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:30794'
+  failureType: 'testCodeFailure'
+  error: |-
+    最终 A09 R2/R3 必须各有一条有效尝试，实际 1
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:670:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after
+not ok 12 - 12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after
+  ---
+  duration_ms: 15.1014
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:34894'
+  failureType: 'testCodeFailure'
+  error: |-
+    进入仲裁测试前 revision 应为 34（来自上一测试的追踪值）
+    
+    28 !== 34
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 34
+  actual: 28
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:696:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 12b judge 工作版视图在所有数据存在时仍隔离（只含分配线路，无 ranking/audits）
+ok 13 - 12b judge 工作版视图在所有数据存在时仍隔离（只含分配线路，无 ranking/audits）
+  ---
+  duration_ms: 24.4321
+  type: 'test'
+  ...
+# Subtest: 13 公示隔离：未公示不泄露；publish 快照；void 只动工作版；旧 revision 409；重新公示
+not ok 14 - 13 公示隔离：未公示不泄露；publish 快照；void 只动工作版；旧 revision 409；重新公示
+  ---
+  duration_ms: 13.4386
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:45328'
+  failureType: 'testCodeFailure'
+  error: |-
+    进入公示测试前 revision 应为 38
+    
+    28 !== 38
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 38
+  actual: 28
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:844:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 14 公示流：作废/恢复不产生事件；新公示推送；Last-Event-ID 补发不重不漏
+not ok 15 - 14 公示流：作废/恢复不产生事件；新公示推送；Last-Event-ID 补发不重不漏
+  ---
+  duration_ms: 1.4667
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:51350'
+  failureType: 'testCodeFailure'
+  error: |-
+    进入公示流测试前 revision 应为 41（来自上一测试的追踪值）
+    
+    28 !== 41
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 41
+  actual: 28
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:935:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 15 工作版 SSE：无 Last-Event-ID 只收 1 条快照；带 N 补发 N+1..当前 不重不漏；新写入 ≤5s 到达
+not ok 16 - 15 工作版 SSE：无 Last-Event-ID 只收 1 条快照；带 N 补发 N+1..当前 不重不漏；新写入 ≤5s 到达
+  ---
+  duration_ms: 1.1784
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:55024'
+  failureType: 'testCodeFailure'
+  error: |-
+    进入工作版 SSE 测试前 revision 应为 44
+    
+    28 !== 44
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 44
+  actual: 28
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:1003:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 16 CSV：chief 与 judge 可取、?token= 可用、无令牌 401、格式与工作版 ranking 逐行一致
+ok 17 - 16 CSV：chief 与 judge 可取、?token= 可用、无令牌 401、格式与工作版 ranking 逐行一致
+  ---
+  duration_ms: 79.0764
+  type: 'test'
+  ...
+# Subtest: 17 性能：预热后 20 次 GET 与 20 次新增尝试，P95 ≤1000ms 并输出 PERF 行
+not ok 18 - 17 性能：预热后 20 次 GET 与 20 次新增尝试，P95 ≤1000ms 并输出 PERF 行
+  ---
+  duration_ms: 1.3538
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:61369'
+  failureType: 'testCodeFailure'
+  error: |-
+    进入性能测试前 revision 应为 48
+    
+    28 !== 48
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 48
+  actual: 28
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:1112:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿后全部写接口 409 EVENT_FINALIZED
+not ok 19 - 18 定稿：UNPUBLISHED_CHANGES → publish → finalize → 定稿后全部写接口 409 EVENT_FINALIZED
+  ---
+  duration_ms: 0.698
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:63132'
+  failureType: 'testCodeFailure'
+  error: |-
+    进入定稿测试前 revision 应为 70
+    
+    28 !== 70
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 70
+  actual: 28
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:1155:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 19 定稿后只读与 SSE 快照仍可读（收尾核对）
+not ok 20 - 19 定稿后只读与 SSE 快照仍可读（收尾核对）
+  ---
+  duration_ms: 14.6914
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt-5\\delivery\\work\\22525\\repo\\blackbox\\tests\\api.test.ts:1:69821'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'open' !== 'final'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'final'
+  actual: 'open'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\AI接单\Clawhunt-5\delivery\work\22525\repo\blackbox\tests\api.test.ts:1254:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 9
+# fail 11
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4003.8132

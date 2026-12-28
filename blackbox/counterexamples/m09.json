@@ -1,0 +1,15 @@
+{
+  "id": "m09",
+  "name": "CSV 与榜单不同源",
+  "rationale": "导出 CSV 时按编号重排行序，而不是按排名函数输出：CSV 与工作版 ranking 逐行不一致。",
+  "edits": [
+    {
+      "file": "server/src/app.ts",
+      "find": "    res.send(csvFromRanking(ranking));",
+      "replace": "    // 反例：CSV 按编号重排，与榜单不同源\n    res.send(csvFromRanking([...ranking].sort((a, b) => a.athleteId.localeCompare(b.athleteId))));"
+    }
+  ],
+  "mustFail": [
+    "16 CSV：chief 与 judge 可取、?token= 可用、无令牌 401、格式与工作版 ranking 逐行一致"
+  ]
+}

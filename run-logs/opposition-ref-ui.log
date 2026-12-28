@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: U01 1366×768 登录页键盘可完成、role-badge/live-revision、open-event 开赛且无整页刷新
+ok 1 - U01 1366×768 登录页键盘可完成、role-badge/live-revision、open-event 开赛且无整页刷新
+  ---
+  duration_ms: 13525.9912
+  type: 'test'
+  ...
+# Subtest: U02 1024×768 线路裁判 judge-r1：只看到 R1；到区→entry-status/live-region；≥48；焦点；完攀锁定；无溢出
+ok 2 - U02 1024×768 线路裁判 judge-r1：只看到 R1；到区→entry-status/live-region；≥48；焦点；完攀锁定；无溢出
+  ---
+  duration_ms: 9481.6313
+  type: 'test'
+  ...
+# Subtest: U03 768×1024 竖屏线路裁判：同一流程（A04）、无横向溢出、≥48、焦点、锁定
+ok 3 - U03 768×1024 竖屏线路裁判：同一流程（A04）、无横向溢出、≥48、焦点、锁定
+  ---
+  duration_ms: 1354.1969
+  type: 'test'
+  ...
+# Subtest: U04 裁判长实时更新：judge-r2 经 API 记 A05 R2 到区后，chief 页 6 秒内 zones-A05 变 1（SSE）
+ok 4 - U04 裁判长实时更新：judge-r2 经 API 记 A05 R2 到区后，chief 页 6 秒内 zones-A05 变 1（SSE）
+  ---
+  duration_ms: 1335.4269
+  type: 'test'
+  ...
+# Subtest: U05 390×844 观众手机：未公示 not-published 无行；公示后 6 秒内 public-row-A01 与 public-revision 出现；只请求 /api/public/*
+ok 5 - U05 390×844 观众手机：未公示 not-published 无行；公示后 6 秒内 public-row-A01 与 public-revision 出现；只请求 /api/public/*
+  ---
+  duration_ms: 1669.7081
+  type: 'test'
+  ...
+# Subtest: U06 离线待同步（judge-r2 页）：离线点未到区 → 待同步 1 → 恢复在线 → 待同步 0 且 A11 R2 恰 1 条 miss
+ok 6 - U06 离线待同步（judge-r2 页）：离线点未到区 → 待同步 1 → 恢复在线 → 待同步 0 且 A11 R2 恰 1 条 miss
+  ---
+  duration_ms: 1633.4109
+  type: 'test'
+  ...
+# Subtest: U07 键盘操作：裁判长快速记分区 Tab 聚焦 chief-kind-* 焦点可见，Enter 成功记分
+ok 7 - U07 键盘操作：裁判长快速记分区 Tab 聚焦 chief-kind-* 焦点可见，Enter 成功记分
+  ---
+  duration_ms: 1577.6735
+  type: 'test'
+  ...
+# Subtest: U08 四视口横向溢出统一巡检（1366×768 / 1024×768 / 768×1024 / 390×844）
+ok 8 - U08 四视口横向溢出统一巡检（1366×768 / 1024×768 / 768×1024 / 390×844）
+  ---
+  duration_ms: 3289.81
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54068.1027

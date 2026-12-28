@@ -1,0 +1,18 @@
+{
+  "variant": "alt",
+  "results": [
+    {
+      "variant": "alt",
+      "suite": "ui",
+      "exit": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "ok": true,
+      "failures": [],
+      "perf": null,
+      "duration_ms": 45422
+    }
+  ],
+  "verifiedAt": "2026-12-28T12:44:09.915Z"
+}

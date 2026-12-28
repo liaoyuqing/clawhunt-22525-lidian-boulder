@@ -1,0 +1,41 @@
+OK   exists non-empty rights/PROVENANCE.csv
+OK   exists non-empty rights/LICENSES.md
+OK   exists non-empty rights/ORIGINALITY.md
+OK   exists non-empty rights/SBOM.json
+OK   PROVENANCE column 资产名
+OK   PROVENANCE column 作者
+OK   PROVENANCE column 生成方式
+OK   PROVENANCE column 来源
+OK   PROVENANCE column 许可
+OK   PROVENANCE column AI训练许可
+OK   PROVENANCE column 改写许可
+OK   PROVENANCE rows >= 10 assets :: 15
+OK   PROVENANCE marks original synthesis source
+OK   synthetic data + fictional names declared
+OK   LICENSES states MIT + CC-BY-4.0
+OK   LICENSES grants AI training/eval/rewrite
+OK   LICENSES lists express
+OK   LICENSES lists mongodb
+OK   LICENSES lists preact
+OK   LICENSES lists vite
+OK   LICENSES lists typescript
+OK   LICENSES lists tsx
+OK   LICENSES lists playwright-core
+OK   LICENSES discloses mongo:7 SSPL runtime
+OK   SBOM CycloneDX 1.5
+OK   SBOM includes transitive components :: 253
+OK   SBOM direct dependency express
+OK   SBOM direct dependency mongodb
+OK   SBOM direct dependency preact
+OK   SBOM direct dependency vite
+OK   SBOM direct dependency @preact/preset-vite
+OK   SBOM direct dependency typescript
+OK   SBOM direct dependency tsx
+OK   SBOM direct dependency playwright-core
+OK   SBOM direct dependency @types/express
+OK   SBOM direct dependency @types/node
+OK   SBOM every component has purl + version
+OK   no credential-like assignment/key/auth-header pattern in repo text files :: 
+SCANNED_FILES 108
+SUMMARY failures=0 sbom_components=253 provenance_rows=15
+RIGHTS_OK

@@ -1,0 +1,15 @@
+{
+  "id": "m03",
+  "name": "整份覆盖吞掉同选手另线",
+  "rationale": "新增尝试时把该选手其他线路的尝试一并删除，模拟旧版整表覆盖保存：同一选手两条线并发的落点无法同时保留。",
+  "edits": [
+    {
+      "file": "server/src/app.ts",
+      "find": "        await attempts.insertOne(doc, { session });\n        const newRev = ev.revision + 1;",
+      "replace": "        await attempts.insertOne(doc, { session });\n        // 反例：整表覆盖式保存——吞掉该选手其他线路的尝试\n        await attempts.deleteMany({ eventId, athleteId: input.athleteId, routeId: { $ne: input.routeId } }, { session });\n        const newRev = ev.revision + 1;"
+    }
+  ],
+  "mustFail": [
+    "11 并发与版本：同 revision 两键并发只一成功；409 刷新后同 key 重试成功；过期写无副作用"
+  ]
+}

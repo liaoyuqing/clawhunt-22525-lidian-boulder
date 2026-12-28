@@ -1,0 +1,15 @@
+{
+  "id": "m08",
+  "name": "完攀后仍可继续加点",
+  "rationale": "删除 ROUTE_LOCKED 校验：有效 top 之后仍接受 miss/zone/top，seq 继续增长。",
+  "edits": [
+    {
+      "file": "server/src/app.ts",
+      "find": "        const top = await attempts.findOne({ eventId, athleteId: input.athleteId, routeId: input.routeId, kind: 'top', status: 'valid' }, { session });\n        if (top) throw new AppError(409, 'ROUTE_LOCKED', '该选手该线路已完攀锁定', ev.revision);",
+      "replace": "        // 反例：完攀后不锁定，继续接受尝试\n        const top = await attempts.findOne({ eventId, athleteId: input.athleteId, routeId: input.routeId, kind: 'top', status: 'valid' }, { session });"
+    }
+  ],
+  "mustFail": [
+    "09 完攀锁定：top 后任何 kind → 409 ROUTE_LOCKED；作废解锁后 seq 续增；RESTORE_CONFLICT 保持状态"
+  ]
+}

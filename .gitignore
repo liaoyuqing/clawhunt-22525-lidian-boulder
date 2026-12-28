@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.work/
+.tmp/
+*.log
+!run-logs/*.log
+*.tsbuildinfo
+.DS_Store
+clean/
+
+# 本机输入法/浏览器被键盘事件触发时可能误写的文件（Playwright 键盘验收时出现）
+*.stat
+*.bin
+*.config
+*.db
+%SystemDrive%/
+image.6.*.db
+share.config
+inputstat.dat

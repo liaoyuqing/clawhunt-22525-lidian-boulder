@@ -1,0 +1,23 @@
+/* 旧版固定宽屏布局：最小宽度 1100px，窄屏会横向溢出（新版需要修复）。 */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; background: #f4f1ea; color: #1d1d1f; min-width: 1100px; }
+#app { min-width: 1100px; padding: 24px; }
+.legacy-login { width: 420px; margin: 80px auto; background: #fff; padding: 28px; border: 1px solid #d8d2c4; border-radius: 8px; }
+.legacy-login h1 { font-size: 22px; margin: 0 0 6px; }
+.legacy-sub { color: #6b645a; margin: 0 0 18px; font-size: 13px; }
+.legacy-login label { display: block; margin: 12px 0; font-size: 14px; }
+.legacy-login input { display: block; width: 100%; margin-top: 4px; padding: 8px; font-size: 15px; }
+.legacy-login button { margin-top: 8px; padding: 9px 22px; font-size: 15px; background: #2f5d50; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+.legacy-error { color: #a12b2b; font-size: 13px; }
+.legacy-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.legacy-head h1 { font-size: 22px; margin: 0; }
+.legacy-meta { display: flex; gap: 10px; align-items: center; font-size: 13px; }
+.legacy-meta button, .legacy-meta a { padding: 7px 12px; font-size: 13px; border: 1px solid #bbb; background: #fff; border-radius: 5px; text-decoration: none; color: #1d1d1f; cursor: pointer; }
+.legacy-note { background: #fff7d6; border: 1px solid #e6d18a; padding: 8px 12px; font-size: 13px; }
+.legacy-table { border-collapse: collapse; width: 100%; background: #fff; font-size: 13px; }
+.legacy-table th, .legacy-table td { border: 1px solid #d8d2c4; padding: 6px 8px; text-align: center; }
+.legacy-table select { padding: 4px; font-size: 13px; }
+.legacy-table input { width: 56px; padding: 4px; font-size: 13px; margin-left: 4px; }
+.legacy-rank td, .legacy-rank th { padding: 6px 14px; }
+section { margin-bottom: 22px; }
+section h2 { font-size: 16px; margin: 0 0 8px; }

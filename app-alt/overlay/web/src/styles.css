@@ -1,0 +1,70 @@
+/* 砾点抱石月赛 · 替代解样式：移动优先的响应式布局，无外部字体/脚本/图片。 */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; background: #f6f4ef; color: #1c1b19; font-size: 16px; line-height: 1.45; }
+#app { min-height: 100vh; }
+h1 { font-size: 1.25rem; margin: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 8px; }
+button, input, select, textarea { font: inherit; }
+button, .action-link {
+  min-height: 48px; min-width: 48px; padding: 8px 14px; border-radius: 8px; border: 2px solid #1a5c43;
+  background: #1a5c43; color: #fff; font-weight: 600; cursor: pointer; touch-action: manipulation;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+button:disabled { opacity: .55; cursor: not-allowed; }
+.action-link { text-decoration: none; }
+button:focus-visible, .action-link:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #b5441c; outline-offset: 2px;
+}
+select, input, textarea { min-height: 48px; padding: 6px 10px; border: 2px solid #7c7a74; border-radius: 8px; background: #fff; max-width: 100%; }
+textarea { width: 100%; min-height: 64px; }
+label { font-weight: 600; }
+a { color: #1a5c43; }
+.app-shell { max-width: 1366px; margin: 0 auto; padding: 10px 12px 24px; width: 100%; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 6px 0 10px; border-bottom: 2px solid #cfc9bd; }
+.topbar h1 { flex: 1 1 200px; }
+.topbar span { white-space: nowrap; }
+.live-region { margin: 8px 0; padding: 6px 10px; border-left: 4px solid #1a5c43; background: #eef3ed; min-height: 30px; }
+.live-region:empty::after { content: "（无消息）"; color: #666; }
+.login-page { max-width: 420px; margin: 0 auto; padding: 24px 16px; }
+.login-form { display: flex; flex-direction: column; gap: 6px; margin: 16px 0; }
+.login-form input { width: 100%; }
+.error-text { color: #a3231b; min-height: 1.4em; font-weight: 600; }
+.spectator-entry { margin-top: 16px; }
+.work-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.card { background: #fff; border: 1px solid #cfc9bd; border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+.row { display: flex; flex-wrap: wrap; align-items: center; }
+.gap { gap: 10px; }
+.field-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.kind-row { margin: 8px 0; }
+.kind-btn { flex: 1 1 96px; font-size: 1.05rem; }
+.table-wrap { width: 100%; overflow-x: auto; }
+.rank-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.rank-table th, .rank-table td { border: 1px solid #cfc9bd; padding: 5px 8px; text-align: left; }
+.rank-table thead th { background: #e8e2d5; }
+.attempt-list { list-style: none; margin: 0; padding: 0; max-width: 100%; }
+.attempt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 4px; border-bottom: 1px solid #ded8cb; }
+.attempt-row.is-void { background: #f2f2f2; color: #555; }
+.attempt-row.is-void span:first-child { text-decoration: line-through; }
+.attempt-row span { overflow-wrap: anywhere; }
+.attempt-row button { margin-left: auto; }
+.muted { color: #6a675f; font-size: .9rem; }
+.pending-count { font-weight: 700; }
+.locked-note { display: inline-block; margin: 6px 0; padding: 4px 10px; border: 2px solid #a3231b; border-radius: 6px; font-weight: 700; }
+.not-published { font-size: 1.15rem; font-weight: 700; padding: 12px 0; }
+.arb-panel { margin-top: 10px; border-top: 2px dashed #b7ac97; padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.audit-list { margin: 0; padding-left: 18px; }
+.audit-list li { overflow-wrap: anywhere; }
+.board-page { max-width: 560px; }
+.logout-btn { background: #6a675f; border-color: #6a675f; }
+@media (max-width: 900px) {
+  .work-grid { grid-template-columns: minmax(0, 1fr); }
+  .card.wide { grid-column: auto; }
+  .topbar h1 { flex-basis: 100%; }
+}
+@media (max-width: 480px) {
+  .app-shell { padding: 6px 8px 18px; }
+  .kind-btn { flex: 1 1 100%; }
+  .topbar span { white-space: normal; }
+}

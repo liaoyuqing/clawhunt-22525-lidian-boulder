@@ -1,0 +1,26 @@
+{
+  "name": "lidian-boulder-22525",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "砾点抱石月赛：触屏记分与公示榜 — 跨端适配题包（Express + MongoDB + TypeScript + Preact/Vite）",
+  "scripts": {
+    "db:up": "node tools/db.mjs up",
+    "db:down": "node tools/db.mjs down",
+    "dev:base": "node tools/dev.mjs base",
+    "dev:ref": "node tools/dev.mjs ref",
+    "smoke:legacy": "node tools/smoke-legacy.mjs",
+    "verify:parts": "node tools/verify-parts.mjs",
+    "verify:rights": "node tools/verify-rights.mjs",
+    "verify:cold": "node tools/verify-cold.mjs",
+    "verify:opposition": "node tools/verify-opposition.mjs",
+    "verify:acceptance": "node tools/verify.mjs",
+    "verify:all": "node tools/verify-all.mjs"
+  },
+  "devDependencies": {
+    "mongodb": "^6.10.0",
+    "playwright-core": "^1.49.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "m10",
+  "name": "非裁判长也可仲裁",
+  "rationale": "去掉仲裁接口的 chief 角色校验：judge 令牌也能作废/恢复尝试并写审计。",
+  "edits": [
+    {
+      "file": "server/src/app.ts",
+      "find": "      if (user.role !== 'chief') throw new AppError(403, 'FORBIDDEN', '仅裁判长可仲裁改判');",
+      "replace": "      // 反例：不校验裁判长角色，judge 也能仲裁"
+    }
+  ],
+  "mustFail": [
+    "12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after"
+  ]
+}

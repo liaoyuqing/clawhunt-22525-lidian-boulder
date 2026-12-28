@@ -1,0 +1,26 @@
+=== app-alt UI 最小烟雾 ===
+  [PASS] npm run build 退出码 0
+  [PASS] docker run mongo:7 成功
+  [PASS] replSetInitiate 后主节点就绪
+  [PASS] seed --drop 退出码 0
+  [PASS] 服务就绪
+  [PASS] 找到本机 Chromium 缓存
+  [PASS] 登录页可见 label
+  [PASS] 登录页 spectator-link
+  [PASS] role-badge 裁判长
+  [PASS] live-revision 修订 0
+  [PASS] open-event 开赛后 live-revision 修订 1
+  [PASS] 1366x768 无横向溢出
+  [PASS] chief-kind-top 包围盒 >=48
+  [PASS] judge-route 只含 R1
+  [PASS] kind-zone 包围盒 >=48
+  [PASS] entry-status 已记录 A01 R1 到区
+  [PASS] 1024x768 无横向溢出
+  [PASS] focus-visible 轮廓 >=2px
+  [PASS] 未公示 board 显示 尚未公示
+  [PASS] 768x1024 无横向溢出
+  [PASS] board 只请求 /api/public/*
+  [PASS] 390x844 无横向溢出
+  [PASS] board role-badge 观众
+=== UI 烟雾结束：通过 23 / 失败 0 ===
+UI_SMOKE_RESULT {"passed":23,"failed":0,"exit":0}

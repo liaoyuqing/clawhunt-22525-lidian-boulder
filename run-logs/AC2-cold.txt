@@ -1,0 +1,57 @@
+ok - reference variant build exit 0
+=== cold round 1 ===
+digest=5c151d15e49ee94fc7afeba978504c2654a34621a029e7fc67471df70ca62cc6
+counts={"users":5,"events":1,"attempts":0,"counters":0,"streamEvents":0,"publishedEvents":0,"audits":0,"publishedBoards":0}
+indexes.attempts=["_id_:{\"_id\":1}","eventId_1_athleteId_1_routeId_1_seq_1:{\"eventId\":1,\"athleteId\":1,\"routeId\":1,\"seq\":1}","eventId_1_athleteId_1_routeId_1_status_1_kind_1:{\"eventId\":1,\"athleteId\":1,\"routeId\":1,\"status\":1,\"kind\":1}","eventId_1_idempotencyKey_1:{\"eventId\":1,\"idempotencyKey\":1}:unique"]
+ok - round 1: seed event scheduled/revision 0/unpublished :: {"id":"lidian-2026-12","title":"砾点抱石月赛 · 十二月场","status":"scheduled","revision":0,"publishedRevision":null,"finalized":false,"athletes":12,"routes":4}
+ok - round 1: 12 athletes, 4 routes
+ok - round 1: seed counts users=5 events=1 attempts/audits/published=0
+ok - round 1: attempts idempotencyKey unique index present
+ok - round 1: streamEvents revision unique index present
+ok - round 1: health ok
+ok - round 1: chief login
+ok - round 1: GET event revision 0 scheduled
+ok - round 1: ranking 12 rows all zero
+ok - round 1: no attempts/audits
+ok - round 1: routes/athletes in working state
+ok - round 1: public board unpublished, empty ranking
+=== cold round 2 ===
+digest=5c151d15e49ee94fc7afeba978504c2654a34621a029e7fc67471df70ca62cc6
+counts={"users":5,"events":1,"attempts":0,"counters":0,"streamEvents":0,"publishedEvents":0,"audits":0,"publishedBoards":0}
+indexes.attempts=["_id_:{\"_id\":1}","eventId_1_athleteId_1_routeId_1_seq_1:{\"eventId\":1,\"athleteId\":1,\"routeId\":1,\"seq\":1}","eventId_1_athleteId_1_routeId_1_status_1_kind_1:{\"eventId\":1,\"athleteId\":1,\"routeId\":1,\"status\":1,\"kind\":1}","eventId_1_idempotencyKey_1:{\"eventId\":1,\"idempotencyKey\":1}:unique"]
+ok - round 2: seed event scheduled/revision 0/unpublished :: {"id":"lidian-2026-12","title":"砾点抱石月赛 · 十二月场","status":"scheduled","revision":0,"publishedRevision":null,"finalized":false,"athletes":12,"routes":4}
+ok - round 2: 12 athletes, 4 routes
+ok - round 2: seed counts users=5 events=1 attempts/audits/published=0
+ok - round 2: attempts idempotencyKey unique index present
+ok - round 2: streamEvents revision unique index present
+ok - round 2: health ok
+ok - round 2: chief login
+ok - round 2: GET event revision 0 scheduled
+ok - round 2: ranking 12 rows all zero
+ok - round 2: no attempts/audits
+ok - round 2: routes/athletes in working state
+ok - round 2: public board unpublished, empty ranking
+ok - two cold rebuild digests identical :: 5c151d15e49ee94fc7afeba978504c2654a34621a029e7fc67471df70ca62cc6 == 5c151d15e49ee94fc7afeba978504c2654a34621a029e7fc67471df70ca62cc6
+=== legacy smoke ===
+ok - app-base build exit 0
+ok - legacy wide-only min-width 1100px present in built CSS
+ok - legacy health ok
+ok - legacy chief login
+ok - legacy judge login
+ok - legacy seed: scheduled rev 0
+ok - legacy seed: 4 routes, 12 athletes
+ok - legacy no-token 401
+ok - legacy open rev1
+ok - legacy whole-table save rev2
+ok - legacy ranking 12 rows
+ok - legacy rank1 A01 1/1/2
+ok - legacy zones then attempts ordering
+ok - legacy judge whole-table overwrite accepted (old behavior)
+ok - legacy overwrite removed A01 score
+ok - legacy csv header + 12 rows
+ok - legacy csv row1 equals ranking
+ok - legacy SPA index served
+LEGACY_SMOKE_OK
+ok - legacy smoke exit 0 + LEGACY_SMOKE_OK :: exit=0
+SUMMARY failures=0 digests_equal=true
+COLD_OK

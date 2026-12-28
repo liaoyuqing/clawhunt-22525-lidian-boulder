@@ -1,0 +1,71 @@
+/* 三端响应式样式：无固定最小宽度、无横向溢出；按钮最小 48×48；focus-visible 明显；不只靠颜色。 */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif; background: #f2efe8; color: #17171a; line-height: 1.45; -webkit-text-size-adjust: 100%; }
+#app { width: 100%; max-width: 1320px; margin: 0 auto; padding: 10px 12px 32px; }
+h1 { font-size: 20px; margin: 0; }
+h2 { font-size: 17px; margin: 0 0 8px; }
+h3 { font-size: 15px; margin: 14px 0 6px; }
+.topbar { display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: space-between; align-items: center; padding: 8px 0 10px; border-bottom: 2px solid #d9d2c3; margin-bottom: 10px; }
+.brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.role { background: #2f5d50; color: #fff; font-size: 12px; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.statusline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pill { background: #fff; border: 1px solid #cfc7b6; border-radius: 999px; padding: 4px 10px; font-size: 12px; white-space: nowrap; }
+button, .linkbtn, select, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+:focus { outline: 3px solid #1264a3; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #1264a3; outline-offset: 2px; }
+.primary { background: #2f5d50; color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; min-height: 48px; min-width: 48px; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.linkbtn { display: inline-flex; align-items: center; }
+.ghost { background: #fff; color: #222; border: 1px solid #b9b09f; border-radius: 8px; padding: 8px 14px; min-height: 48px; min-width: 48px; font-size: 14px; }
+.live { min-height: 24px; font-size: 13px; color: #3b3529; background: #fffbe8; border: 1px solid #eadfae; border-radius: 6px; padding: 5px 10px; margin-bottom: 10px; overflow-wrap: anywhere; }
+.panel { background: #fff; border: 1px solid #ddd5c6; border-radius: 10px; padding: 14px; }
+.block { margin-bottom: 18px; }
+.hint { color: #5e574b; font-size: 13px; margin: 4px 0 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 8px; }
+.row label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: #3c372d; min-width: 0; }
+select { min-height: 48px; padding: 6px 10px; border: 1px solid #b9b09f; border-radius: 8px; background: #fff; font-size: 15px; max-width: 100%; }
+input { min-height: 48px; padding: 8px 10px; border: 1px solid #b9b09f; border-radius: 8px; font-size: 15px; width: 100%; max-width: 100%; }
+.kind-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.kind-btn { min-height: 68px; min-width: 48px; font-size: 18px; font-weight: 600; border: 2px solid #2f5d50; border-radius: 10px; background: #fff; color: #173c32; }
+.kind-btn.kind-miss { border-color: #8a6d3b; color: #5c451f; }
+.kind-btn.kind-zone { border-color: #2c6f9e; color: #174b6f; }
+.kind-btn.kind-top { border-color: #2f5d50; background: #e8f3ee; color: #173c32; }
+.kind-btn:disabled { background: #eee; color: #777; border-color: #bbb; }
+.entry-status { font-size: 14px; background: #f6f4ef; border: 1px dashed #b9b09f; border-radius: 6px; padding: 6px 10px; overflow-wrap: anywhere; }
+.pending { font-size: 13px; color: #5e574b; margin: 4px 0; }
+.locked { font-weight: 700; color: #8a2d1b; background: #fdeee9; border: 1px solid #e3b5a6; padding: 6px 10px; border-radius: 6px; }
+.attempts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.attempts li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; border: 1px solid #ddd5c6; border-radius: 8px; padding: 6px 8px; font-size: 14px; overflow-wrap: anywhere; }
+.attempts li.empty { color: #777; border-style: dashed; }
+.attempts li.voided { background: #f3f1ed; color: #6a6257; }
+.tag { font-size: 12px; border-radius: 999px; padding: 2px 8px; border: 1px solid #b9b09f; background: #fff; }
+.act-btn { margin-left: auto; min-height: 48px; min-width: 64px; font-size: 14px; border: 1px solid #2f5d50; background: #fff; border-radius: 8px; color: #173c32; }
+.arb-box { margin-top: 10px; border: 2px solid #2f5d50; border-radius: 10px; padding: 10px; background: #f7fbf9; }
+.arb-box p { margin: 0 0 8px; font-size: 14px; overflow-wrap: anywhere; }
+.arb-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.audit-box { margin-top: 12px; }
+.audits { margin: 0; padding-left: 18px; font-size: 13px; color: #3c372d; }
+.audits li { margin-bottom: 4px; overflow-wrap: anywhere; }
+.actionbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.rank-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; }
+.rank-table th, .rank-table td { border-bottom: 1px solid #e4decf; padding: 6px 4px; text-align: center; overflow-wrap: anywhere; }
+.rank-table thead th { background: #f6f4ef; font-weight: 600; }
+.not-published { font-size: 18px; font-weight: 600; color: #5c4a1d; background: #fff7dc; border: 1px solid #e6d18a; border-radius: 8px; padding: 16px; text-align: center; }
+.login-page { max-width: 420px; margin: 24px auto; background: #fff; border: 1px solid #ddd5c6; border-radius: 12px; padding: 20px; }
+.login-page h1 { font-size: 20px; margin-bottom: 6px; }
+.login-page .sub { color: #5e574b; font-size: 13px; margin: 0 0 14px; }
+.login-form { display: flex; flex-direction: column; gap: 6px; }
+.login-form label { font-size: 13px; color: #3c372d; }
+.login-form button { margin-top: 10px; }
+.error { color: #9b2c1b; font-size: 14px; margin: 10px 0 0; overflow-wrap: anywhere; }
+.spectator-entry { margin: 14px 0 0; }
+.spectator-entry a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; color: #1f5c4d; font-weight: 600; }
+@media (max-width: 480px) {
+  #app { padding: 8px 8px 24px; }
+  .panel { padding: 10px; }
+  h1 { font-size: 17px; }
+  .rank-table { font-size: 13px; }
+  .kind-btn { min-height: 64px; font-size: 16px; }
+}

@@ -1,0 +1,208 @@
+=== parts exit=0 ===
+OK   exists README.md :: 8900B
+OK   exists dossier/TASK.md :: 4860B
+OK   exists dossier/CONTRACT.md :: 19032B
+OK   exists dossier/TRAJECTORIES.md :: 5437B
+OK   exists dossier/SEED.md :: 2165B
+OK   exists dossier/ACCEPTANCE.md :: 4841B
+OK   exists app-base/package.json :: 616B
+OK   exists app-base/package-lock.json :: 110579B
+OK   exists app-base/tsconfig.server.json :: 403B
+OK   exists app-base/vite.config.ts :: 244B
+OK   exists app-base/server/src/index.ts :: 1141B
+OK   exists app-base/server/src/legacy.ts :: 10515B
+OK   exists app-base/server/src/seed.ts :: 561B
+OK   exists app-base/server/src/seed-data.ts :: 1754B
+OK   exists app-base/web/src/main.tsx :: 6316B
+OK   exists app-base/web/src/styles.css :: 1954B
+OK   exists app-base/README.md :: 3706B
+OK   exists app-ref/apply.mjs :: 1059B
+OK   exists app-ref/overlay/manifest.json :: 318B
+OK   exists app-ref/overlay/server/src/app.ts :: 24805B
+OK   exists app-ref/overlay/server/src/domain.ts :: 6096B
+OK   exists app-ref/overlay/server/src/sse.ts :: 3021B
+OK   exists app-ref/overlay/web/src/main.tsx :: 25620B
+OK   exists app-ref/README.md :: 5241B
+OK   exists app-alt/overlay/manifest.json :: 486B
+OK   exists app-alt/overlay/server/src/index.ts :: 10056B
+OK   exists app-alt/overlay/server/src/projector.ts :: 4329B
+OK   exists app-alt/overlay/web/src/main.tsx :: 28152B
+OK   exists app-alt/README.md :: 6146B
+OK   exists blackbox/README.md :: 7425B
+OK   exists blackbox/RUBRIC.md :: 9425B
+OK   exists blackbox/REVIEW.md :: 9241B
+OK   exists blackbox/lib/http.ts :: 10066B
+OK   exists blackbox/lib/browser.ts :: 2846B
+OK   exists blackbox/lib/model.ts :: 1818B
+OK   exists blackbox/tests/api.test.ts :: 76585B
+OK   exists blackbox/tests/ui.test.ts :: 22836B
+OK   exists blackbox/tsconfig.json :: 590B
+OK   exists rights/PROVENANCE.csv :: 3299B
+OK   exists rights/LICENSES.md :: 2893B
+OK   exists rights/ORIGINALITY.md :: 1317B
+OK   exists rights/SBOM.json :: 73091B
+OK   exists docker-compose.yml :: 416B
+OK   exists tools/smoke-legacy.mjs :: 5282B
+OK   exists tools/verify-parts.mjs :: 6490B
+OK   exists tools/verify-rights.mjs :: 4504B
+OK   exists tools/verify-cold.mjs :: 6465B
+OK   exists tools/verify-opposition.mjs :: 5211B
+OK   exists tools/verify-all.mjs :: 1223B
+OK   exists tools/verify.mjs :: 6435B
+OK   exists tools/generate-sbom.mjs :: 2049B
+OK   exists evidence/ac-states.log :: 1945B
+OK   exists run-logs/acceptance-ref-api.log :: 5171B
+OK   exists run-logs/acceptance-ref-ui.log :: 2518B
+OK   exists run-logs/acceptance-alt-api.log :: 5163B
+OK   exists run-logs/acceptance-alt-ui.log :: 2517B
+OK   exists run-logs/AC4-opposition.json :: 17730B
+OK   contract mentions Last-Event-ID
+OK   contract mentions expectedRevision
+OK   contract mentions ROUTE_LOCKED
+OK   contract mentions data-testid anchors
+OK   task lists four viewports
+OK   rubric yes/no items >= 50 :: 75
+OK   API tests count :: 20
+OK   UI tests count :: 8
+INFO verifier tests total=28
+OK   counterexamples count == 10 :: m01.json,m02.json,m03.json,m04.json,m05.json,m06.json,m07.json,m08.json,m09.json,m10.json
+OK   every counterexample has edits + mustFail
+OK   opposition script emits promised verdict string
+OK   opposition script writes logs + AC4 json
+OK   app-base does not contain new-version answer code
+OK   legacy whole-table endpoint present in app-base
+OK   SBOM valid CycloneDX with components :: 253
+OK   SBOM includes express
+OK   SBOM includes mongodb
+OK   SBOM includes preact
+OK   SBOM includes vite
+OK   SBOM includes playwright-core
+OK   SBOM includes typescript
+OK   PROVENANCE.csv has license + AI training columns
+OK   log non-empty run-logs/AC2-cold.txt
+OK   log non-empty run-logs/AC5-rights.txt
+OK   log non-empty run-logs/AC1-parts.txt
+SUMMARY failures=0 rubric_items=75 api_tests=20 ui_tests=8 counterexamples=10 sbom_components=253
+PARTS_OK
+PARTS_OK
+
+=== rights exit=0 ===
+OK   exists non-empty rights/PROVENANCE.csv
+OK   exists non-empty rights/LICENSES.md
+OK   exists non-empty rights/ORIGINALITY.md
+OK   exists non-empty rights/SBOM.json
+OK   PROVENANCE column 资产名
+OK   PROVENANCE column 作者
+OK   PROVENANCE column 生成方式
+OK   PROVENANCE column 来源
+OK   PROVENANCE column 许可
+OK   PROVENANCE column AI训练许可
+OK   PROVENANCE column 改写许可
+OK   PROVENANCE rows >= 10 assets :: 15
+OK   PROVENANCE marks original synthesis source
+OK   synthetic data + fictional names declared
+OK   LICENSES states MIT + CC-BY-4.0
+OK   LICENSES grants AI training/eval/rewrite
+OK   LICENSES lists express
+OK   LICENSES lists mongodb
+OK   LICENSES lists preact
+OK   LICENSES lists vite
+OK   LICENSES lists typescript
+OK   LICENSES lists tsx
+OK   LICENSES lists playwright-core
+OK   LICENSES discloses mongo:7 SSPL runtime
+OK   SBOM CycloneDX 1.5
+OK   SBOM includes transitive components :: 253
+OK   SBOM direct dependency express
+OK   SBOM direct dependency mongodb
+OK   SBOM direct dependency preact
+OK   SBOM direct dependency vite
+OK   SBOM direct dependency @preact/preset-vite
+OK   SBOM direct dependency typescript
+OK   SBOM direct dependency tsx
+OK   SBOM direct dependency playwright-core
+OK   SBOM direct dependency @types/express
+OK   SBOM direct dependency @types/node
+OK   SBOM every component has purl + version
+OK   no credential-like assignment/key/auth-header pattern in repo text files :: 
+SCANNED_FILES 108
+SUMMARY failures=0 sbom_components=253 provenance_rows=15
+RIGHTS_OK
+RIGHTS_OK
+
+=== cold exit=0 ===
+ok - reference variant build exit 0
+=== cold round 1 ===
+digest=5c151d15e49ee94fc7afeba978504c2654a34621a029e7fc67471df70ca62cc6
+counts={"users":5,"events":1,"attempts":0,"counters":0,"streamEvents":0,"publishedEvents":0,"audits":0,"publishedBoards":0}
+indexes.attempts=["_id_:{\"_id\":1}","eventId_1_athleteId_1_routeId_1_seq_1:{\"eventId\":1,\"athleteId\":1,\"routeId\":1,\"seq\":1}","eventId_1_athleteId_1_routeId_1_status_1_kind_1:{\"eventId\":1,\"athleteId\":1,\"routeId\":1,\"status\":1,\"kind\":1}","eventId_1_idempotencyKey_1:{\"eventId\":1,\"idempotencyKey\":1}:unique"]
+ok - round 1: seed event scheduled/revision 0/unpublished :: {"id":"lidian-2026-12","title":"砾点抱石月赛 · 十二月场","status":"scheduled","revision":0,"publishedRevision":null,"finalized":false,"athletes":12,"routes":4}
+ok - round 1: 12 athletes, 4 routes
+ok - round 1: seed counts users=5 events=1 attempts/audits/published=0
+ok - round 1: attempts idempotencyKey unique index present
+ok - round 1: streamEvents revision unique index present
+ok - round 1: health ok
+ok - round 1: chief login
+ok - round 1: GET event revision 0 scheduled
+ok - round 1: ranking 12 rows all zero
+ok - round 1: no attempts/audits
+ok - round 1: routes/athletes in working state
+ok - round 1: public board unpublished, empty ranking
+=== cold round 2 ===
+digest=5c151d15e49ee94fc7afeba978504c2654a34621a029e7fc67471df70ca62cc6
+counts={"users":5,"events":1,"attempts":0,"counters":0,"streamEvents":0,"publishedEvents":0,"audits":0,"publishedBoards":0}
+indexes.attempts=["_id_:{\"_id\":1}","eventId_1_athleteId_1_routeId_1_seq_1:{\"eventId\":1,\"athleteId\":1,\"routeId\":1,\"seq\":1}","eventId_1_athleteId_1_routeId_1_status_1_kind_1:{\"eventId\":1,\"athleteId\":1,\"routeId\":1,\"status\":1,\"kind\":1}","eventId_1_idempotencyKey_1:{\"eventId\":1,\"idempotencyKey\":1}:unique"]
+ok - round 2: seed event scheduled/revision 0/unpublished :: {"id":"lidian-2026-12","title":"砾点抱石月赛 · 十二月场","status":"scheduled","revision":0,"publishedRevision":null,"finalized":false,"athletes":12,"routes":4}
+ok - round 2: 12 athletes, 4 routes
+ok - round 2: seed counts users=5 events=1 attempts/audits/published=0
+ok - round 2: attempts idempotencyKey unique index present
+ok - round 2: streamEvents revision unique index present
+ok - round 2: health ok
+ok - round 2: chief login
+ok - round 2: GET event revision 0 scheduled
+ok - round 2: ranking 12 rows all zero
+ok - round 2: no attempts/audits
+ok - round 2: routes/athletes in working state
+ok - round 2: public board unpublished, empty ranking
+ok - two cold rebuild digests identical :: 5c151d15e49ee94fc7afeba978504c2654a34621a029e7fc67471df70ca62cc6 == 5c151d15e49ee94fc7afeba978504c2654a34621a029e7fc67471df70ca62cc6
+=== legacy smoke ===
+ok - app-base build exit 0
+ok - legacy wide-only min-width 1100px present in built CSS
+ok - legacy health ok
+ok - legacy chief login
+ok - legacy judge login
+ok - legacy seed: scheduled rev 0
+ok - legacy seed: 4 routes, 12 athletes
+ok - legacy no-token 401
+ok - legacy open rev1
+ok - legacy whole-table save rev2
+ok - legacy ranking 12 rows
+ok - legacy rank1 A01 1/1/2
+ok - legacy zones then attempts ordering
+ok - legacy judge whole-table overwrite accepted (old behavior)
+ok - legacy overwrite removed A01 score
+ok - legacy csv header + 12 rows
+ok - legacy csv row1 equals ranking
+ok - legacy SPA index served
+LEGACY_SMOKE_OK
+ok - legacy smoke exit 0 + LEGACY_SMOKE_OK :: exit=0
+COLD_OK
+
+=== opposition exit=0 ===
+MUTANT m01 rejected=true exit=1 fail=14 missingMustFail=[] 
+MUTANT m02 rejected=true exit=1 fail=8 missingMustFail=[] 
+MUTANT m03 rejected=true exit=1 fail=11 missingMustFail=[] 
+MUTANT m04 rejected=true exit=1 fail=9 missingMustFail=[] 
+MUTANT m05 rejected=true exit=1 fail=6 missingMustFail=[] 
+MUTANT m06 rejected=true exit=1 fail=8 missingMustFail=[] 
+MUTANT m07 rejected=true exit=1 fail=10 missingMustFail=[] 
+MUTANT m08 rejected=true exit=1 fail=11 missingMustFail=[] 
+MUTANT m09 rejected=true exit=1 fail=3 missingMustFail=[] 
+MUTANT m10 rejected=true exit=1 fail=8 missingMustFail=[] 
+CORRECT ref/api ok=true exit=0 tests=20 pass=20 fail=0 p95_get_ms=32.1 p95_write_ms=222.5
+CORRECT ref/ui ok=true exit=0 tests=8 pass=8 fail=0
+CORRECT alt/api ok=true exit=0 tests=20 pass=20 fail=0 p95_get_ms=16.4 p95_write_ms=63.2
+CORRECT alt/ui ok=true exit=0 tests=8 pass=8 fail=0
+REJECT_10; ACCEPT_2
+
+VERDICT ALL_OK

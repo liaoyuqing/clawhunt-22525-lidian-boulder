@@ -1,0 +1,16 @@
+资产名,类别,作者,生成方式,日期,来源,许可,AI训练许可,改写许可,备注
+dossier/ 全部任务说明与契约,文档,Silverpine（AI 交付子代理）,原创撰写,TASK/CONTRACT/TRAJECTORIES/SEED/ACCEPTANCE 均为本题新写,本题原创,CC-BY-4.0,允许,允许,馆名/赛事/编号均为虚构
+app-base/ 旧版 workspace 源码,代码,Silverpine（AI 交付子代理）,原创编写,本题原创,本题原创,MIT,允许,允许,可独立构建启动；无答案
+app-ref/ 参考解源码（overlay、apply.mjs）,代码,Silverpine（AI 交付子代理）,原创编写,本题原创,本题原创,MIT,允许,允许,事务+outbox 架构
+app-alt/ 替代实现源码与自测,代码,Silverpine（alt-author 子代理）,原创编写,本题原创,本题原创,MIT,允许,允许,唯一索引幂等+游标投影架构
+app-base/server/src/seed-data.ts 种子数据,数据,Silverpine（AI 交付子代理）,原创合成,本题原创,本题原创,CC-BY-4.0,允许,允许,1 场月赛/R1–R4/A01–A12/5 个本地合成账号
+blackbox/ 独立验证器（lib、tests、RUBRIC、REVIEW）,代码与文档,verifier-author 子代理（仅读 dossier 编写）,原创编写,本题原创,本题原创,MIT（代码）/ CC-BY-4.0（文档）,允许,允许,独立于参考解；作者复核记录见 REVIEW.md
+blackbox/counterexamples/ 10 份反例,mutant 定义,Silverpine（AI 交付子代理）,原创编写,本题原创,本题原创,MIT,允许,允许,均基于参考解定点改动
+tools/ 验证编排与开发脚本,代码,Silverpine（AI 交付子代理）,原创编写,本题原创,本题原创,MIT,允许,允许,含 db/variant/runner/verify 系列
+docker-compose.yml,配置,Silverpine（AI 交付子代理）,原创编写,本题原创,本题原创,MIT,允许,允许,仅运行 mongo:7 镜像，不在仓库分发镜像
+evidence/screenshots/*.png 截图,证据,Silverpine（AI 交付子代理）,用 Playwright Chromium 对本仓库参考解真实运行截取,本题原创运行产物,本题原创,CC-BY-4.0,允许,允许,合成种子数据
+run-logs/ 测试日志与 JSON 证据,证据,Silverpine（AI 交付子代理）及 verifier-author,真实命令输出,本题原创运行产物,本题原创,CC-BY-4.0,允许,允许,未手改断言结果
+package-lock.json 与 app-base/package-lock.json,依赖锁定,npm,由 npm install 生成,本题原创生成（元数据来自公开 npm registry）,公开 npm registry,MIT/CC0 类元数据,允许,允许,第三方依赖许可见 LICENSES.md 与 SBOM.json
+npm 直接依赖（express/mongodb/preact/vite/@preact/preset-vite/typescript/tsx/playwright-core/@types/*）,第三方代码,npm 各上游作者,从公开 npm registry 安装,未随仓库分发源码,公开 npm registry,见 LICENSES.md 与 SBOM.json,各上游许可允许时,各上游许可允许时,仅用于构建/测试；完整许可在安装后的 node_modules 包内
+mongo:7 容器镜像,第三方运行环境,MongoDB Inc.,Docker Hub 官方镜像,不随仓库分发,公开镜像仓库,SSPL v1（镜像内许可）,不适用（不随仓库分发）,不适用,仅本地运行测试用
+Chromium（Playwright 缓存）,第三方运行环境,Chromium 项目,Playwright 运行时,不随仓库分发,公开浏览器缓存,BSD 风格等（见发行包）,不适用,不适用,仅做浏览器验收

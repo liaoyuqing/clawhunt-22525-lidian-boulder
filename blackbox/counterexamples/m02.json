@@ -1,0 +1,30 @@
+{
+  "id": "m02",
+  "name": "同键重试重复计次（忽略幂等键与唯一索引）",
+  "rationale": "去掉请求前与事务内的幂等查询，并把 attempts 的 {eventId,idempotencyKey} 唯一索引改为普通索引：同键重试会新增记录、seq 与 revision 都前进。",
+  "edits": [
+    {
+      "file": "server/src/db.ts",
+      "find": "  await db.collection('attempts').createIndex({ eventId: 1, idempotencyKey: 1 }, { unique: true });",
+      "replace": "  await db.collection('attempts').createIndex({ eventId: 1, idempotencyKey: 1 });"
+    },
+    {
+      "file": "server/src/app.ts",
+      "find": "    const existing = await attempts.findOne({ eventId, idempotencyKey: input.idempotencyKey });\n    if (existing) { await replay(existing); return; }",
+      "replace": "    // 反例：忽略幂等键，不查询已存在的尝试"
+    },
+    {
+      "file": "server/src/app.ts",
+      "find": "        const dup = await attempts.findOne({ eventId, idempotencyKey: input.idempotencyKey }, { session });\n        if (dup) return { dedup: true, attemptDoc: dup };",
+      "replace": "        // 反例：事务内也不做幂等查询"
+    },
+    {
+      "file": "server/src/app.ts",
+      "find": "    } catch (err: any) {\n      const dup = await attempts.findOne({ eventId, idempotencyKey: input.idempotencyKey });\n      if (dup) { await replay(dup); return; }\n      throw err;\n    }",
+      "replace": "    } catch (err: any) {\n      // 反例：不把重复键/版本冲突回读成幂等重放，直接抛出\n      throw err;\n    }"
+    }
+  ],
+  "mustFail": [
+    "10 幂等：同 key 重试 200 deduplicated=true 且版本不变；并发 5 次只产生 1 条"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "m04",
+  "name": "忽略 expectedRevision 致并发/改判互盖",
+  "rationale": "新增尝试与仲裁都不再校验 expectedRevision，事件更新也不带 revision 条件：过期写与并发写会覆盖他人的新码。",
+  "edits": [
+    {
+      "file": "server/src/app.ts",
+      "find": "        if (ev.status !== 'open') throw new AppError(409, 'EVENT_NOT_OPEN', '赛事未开赛', ev.revision);\n        if (expectedRevision !== ev.revision) throw new AppError(409, 'REVISION_CONFLICT', '版本已过期', ev.revision);\n        const top = await attempts.findOne({ eventId, athleteId: input.athleteId, routeId: input.routeId, kind: 'top', status: 'valid' }, { session });",
+      "replace": "        if (ev.status !== 'open') throw new AppError(409, 'EVENT_NOT_OPEN', '赛事未开赛', ev.revision);\n        // 反例：不校验 expectedRevision\n        const top = await attempts.findOne({ eventId, athleteId: input.athleteId, routeId: input.routeId, kind: 'top', status: 'valid' }, { session });"
+    },
+    {
+      "file": "server/src/app.ts",
+      "find": "        const upd = await events.updateOne({ _id: eventId as never, revision: ev.revision }, { $set: { revision: newRev } }, { session });\n        if (upd.modifiedCount !== 1) throw new AppError(409, 'REVISION_CONFLICT', '版本已过期', ev.revision);\n        const ranking = await rankingNow(eventId, session);",
+      "replace": "        const upd = await events.updateOne({ _id: eventId as never }, { $set: { revision: newRev } }, { session });\n        if (upd.modifiedCount !== 1) throw new AppError(409, 'REVISION_CONFLICT', '版本已过期', ev.revision);\n        const ranking = await rankingNow(eventId, session);"
+    },
+    {
+      "file": "server/src/app.ts",
+      "find": "        if (ev.status !== 'open') throw new AppError(409, 'EVENT_NOT_OPEN', '赛事未开赛', ev.revision);\n        if (expectedRevision !== ev.revision) throw new AppError(409, 'REVISION_CONFLICT', '版本已过期', ev.revision);\n        const doc = await attempts.findOne({ _id: attemptId as never, eventId }, { session });",
+      "replace": "        if (ev.status !== 'open') throw new AppError(409, 'EVENT_NOT_OPEN', '赛事未开赛', ev.revision);\n        // 反例：仲裁也不校验 expectedRevision\n        const doc = await attempts.findOne({ _id: attemptId as never, eventId }, { session });"
+    },
+    {
+      "file": "server/src/app.ts",
+      "find": "        const upd = await events.updateOne({ _id: eventId as never, revision: ev.revision }, { $set: { revision: newRev } }, { session });\n        if (upd.modifiedCount !== 1) throw new AppError(409, 'REVISION_CONFLICT', '版本已过期', ev.revision);\n        await streamEvents.insertOne({ eventId, revision: newRev, payload: workingPayload({ ...ev, revision: newRev }, rankingAfter), dispatched: false, createdAt: at }, { session });",
+      "replace": "        const upd = await events.updateOne({ _id: eventId as never }, { $set: { revision: newRev } }, { session });\n        if (upd.modifiedCount !== 1) throw new AppError(409, 'REVISION_CONFLICT', '版本已过期', ev.revision);\n        await streamEvents.insertOne({ eventId, revision: newRev, payload: workingPayload({ ...ev, revision: newRev }, rankingAfter), dispatched: false, createdAt: at }, { session });"
+    }
+  ],
+  "mustFail": [
+    "11 并发与版本：同 revision 两键并发只一成功；409 刷新后同 key 重试成功；过期写无副作用"
+  ]
+}

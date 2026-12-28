@@ -1,0 +1,15 @@
+{
+  "id": "m06",
+  "name": "作废物理删除记录",
+  "rationale": "void 不再保留记录：直接 deleteOne，仅用内存对象构造响应和审计，排名看似正确但原记录不可查、尝试总数减少、也无法恢复。",
+  "edits": [
+    {
+      "file": "server/src/app.ts",
+      "find": "        if (action === 'void') {\n          await attempts.updateOne({ _id: doc._id }, { $set: { status: 'voided', voidedBy: user.username, voidedAt: at, voidReason: reason } }, { session });\n        } else {\n          await attempts.updateOne({ _id: doc._id }, { $set: { status: 'valid' }, $unset: { voidedBy: '', voidedAt: '', voidReason: '' } }, { session });\n        }\n        const afterDoc = await attempts.findOne({ _id: doc._id }, { session });",
+      "replace": "        let afterDoc: any;\n        if (action === 'void') {\n          // 反例：作废即物理删除，原记录不可查\n          afterDoc = { ...doc, status: 'voided', voidedBy: user.username, voidedAt: at, voidReason: reason };\n          await attempts.deleteOne({ _id: doc._id }, { session });\n        } else {\n          await attempts.updateOne({ _id: doc._id }, { $set: { status: 'valid' }, $unset: { voidedBy: '', voidedAt: '', voidReason: '' } }, { session });\n          afterDoc = await attempts.findOne({ _id: doc._id }, { session });\n        }"
+    }
+  ],
+  "mustFail": [
+    "12 仲裁作废与恢复：仅 chief、reason 校验、记录保留、统计重算、审计 before/after"
+  ]
+}

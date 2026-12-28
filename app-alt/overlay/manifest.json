@@ -1,0 +1,22 @@
+{
+  "copy": [
+    "server/src/index.ts",
+    "server/src/seed.ts",
+    "server/src/auth.ts",
+    "server/src/db.ts",
+    "server/src/errors.ts",
+    "server/src/mutations.ts",
+    "server/src/projector.ts",
+    "server/src/scoring.ts",
+    "server/src/sse.ts",
+    "server/src/state.ts",
+    "server/src/workflow.ts",
+    "web/src/main.tsx",
+    "web/src/styles.css",
+    "server/src/server/index.ts",
+    "server/src/server/seed.ts"
+  ],
+  "remove": [
+    "server/src/legacy.ts"
+  ]
+}

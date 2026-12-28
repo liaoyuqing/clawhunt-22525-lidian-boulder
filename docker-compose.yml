@@ -1,0 +1,17 @@
+name: lidian22525
+services:
+  mongo:
+    image: mongo:7
+    container_name: lidian-22525-mongo
+    command: ["--replSet", "rs0", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27725:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  mongo-data:

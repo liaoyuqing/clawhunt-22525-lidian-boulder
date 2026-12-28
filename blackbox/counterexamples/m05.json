@@ -1,0 +1,15 @@
+{
+  "id": "m05",
+  "name": "手机观众榜公示后直读工作版（泄露未公示改判）",
+  "rationale": "public board 在首次公示后改读工作版 ranking 与 revision：作废后未重新公示，手机已看到新排名。",
+  "edits": [
+    {
+      "file": "server/src/app.ts",
+      "find": "    res.json({\n      published: true, event: { id: eventId, title: ev.title }, revision: pub.publishedRevision, publishedRevision: pub.publishedRevision,\n      publishedAt: pub.publishedAt, finalized: !!pub.finalized, ranking: pub.ranking,\n    });\n  }));",
+      "replace": "    // 反例：公示后观众榜直接读工作版，未重新公示的改判立即泄露\n    res.json({\n      published: true, event: { id: eventId, title: ev.title }, revision: ev.revision, publishedRevision: ev.revision,\n      publishedAt: ev.publishedAt, finalized: !!ev.finalized, ranking: await rankingNow(eventId),\n    });\n  }));"
+    }
+  ],
+  "mustFail": [
+    "13 公示隔离：未公示不泄露；publish 快照；void 只动工作版；旧 revision 409；重新公示"
+  ]
+}
